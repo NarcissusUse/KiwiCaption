@@ -1,0 +1,480 @@
+{
+  "model": "base",
+  "engine": "1.13.8",
+  "settings": {
+    "encoder": "/Users/xiaodi/Code/KiwiCaption/app/src/main/assets/asr/encoder.int8.onnx",
+    "decoder": "/Users/xiaodi/Code/KiwiCaption/app/src/main/assets/asr/decoder.onnx",
+    "joiner": "/Users/xiaodi/Code/KiwiCaption/app/src/main/assets/asr/joiner.onnx",
+    "tokens": "/Users/xiaodi/Code/KiwiCaption/app/src/main/assets/asr/tokens.txt",
+    "num_threads": 2,
+    "decoding_method": "greedy_search",
+    "provider": "cpu"
+  },
+  "loading_seconds": 0.800000415998511,
+  "reference": [
+    "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+    "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+    "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+    "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+    "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+    "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty."
+  ],
+  "results": {
+    "Danieltour-snr10": {
+      "sha256": "3ea663a8817f4f01d9ce553f5260dc61d11ac5a2c39375c662c688fa293d87c4",
+      "duration": 62.4986875,
+      "elapsed": 2.418402999988757,
+      "rtf": 0.03869526060029272,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 14,
+      "S": 6,
+      "D": 7,
+      "I": 1,
+      "WER": 8.7,
+      "en": [
+        "coach leaves auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads",
+        "of february at weytangi more than forty morey chief signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the more e text used a word us",
+        "translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led",
+        "that changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty",
+        "ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "as our",
+          ""
+        ],
+        [
+          "on the sixth",
+          ""
+        ],
+        [
+          "waitangi",
+          "weytangi"
+        ],
+        [
+          "maori chiefs",
+          "morey chief"
+        ],
+        [
+          "maori",
+          "more e"
+        ],
+        [
+          "usually",
+          "us"
+        ],
+        [
+          "to wars",
+          ""
+        ],
+        [
+          "waitangi",
+          "waytangi"
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.11010854199412279,
+      "p95_tick": 0.019863808005175086
+    },
+    "Karentour-snr10": {
+      "sha256": "5d49cc39764d2d9e583a2903f45a85ae9a203a830a2b706d9b58fe0c5ce505be",
+      "duration": 59.9045625,
+      "elapsed": 2.4880857079988346,
+      "rtf": 0.04153416040721163,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        744960,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        46.56,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 14,
+      "S": 7,
+      "D": 7,
+      "I": 0,
+      "WER": 8.7,
+      "en": [
+        "coach leaves auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february the",
+        "more than forty malory chiefs signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the maleri text used a word usually translated as government",
+        "also promising the chiefs continued authority over their lands and other treasures that difference mattered because as more seglars arrived disputes over land and political control led towards that change the lives of families for",
+        "it was not until nineteen seventy five that parliament",
+        "the watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "as our",
+          ""
+        ],
+        [
+          "at waitangi",
+          "the"
+        ],
+        [
+          "maori",
+          "malory"
+        ],
+        [
+          "maori",
+          "maleri"
+        ],
+        [
+          "while",
+          ""
+        ],
+        [
+          "settlers",
+          "seglars"
+        ],
+        [
+          "to wars",
+          "towards"
+        ],
+        [
+          "changed",
+          "change"
+        ],
+        [
+          "generations",
+          ""
+        ],
+        [
+          "established",
+          ""
+        ],
+        [
+          "waitangi",
+          "watangi"
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.11964945800718851,
+      "p95_tick": 0.021265766612486917
+    },
+    "Danieltour-clean": {
+      "sha256": "f3bb001708bece91a104c3375a1875fe286a0144309e2651201baf700ac49611",
+      "duration": 62.4986875,
+      "elapsed": 2.6145515000098385,
+      "rtf": 0.04183370250791008,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 10,
+      "S": 4,
+      "D": 6,
+      "I": 0,
+      "WER": 6.21,
+      "en": [
+        "as our coach leaves auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads",
+        "of february at weightangi more than forty morey chiefs signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the maury text used a word",
+        "translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led",
+        "that changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty",
+        "ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "on the sixth",
+          ""
+        ],
+        [
+          "waitangi",
+          "weightangi"
+        ],
+        [
+          "maori",
+          "morey"
+        ],
+        [
+          "maori",
+          "maury"
+        ],
+        [
+          "usually",
+          ""
+        ],
+        [
+          "to wars",
+          ""
+        ],
+        [
+          "waitangi",
+          "waytangi"
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.06535508300294168,
+      "p95_tick": 0.021742373537563253
+    },
+    "Danieltour-snr0": {
+      "sha256": "c612153950bfa728fd361256696931bbc9bb19842fedc50ebd93931142f10857",
+      "duration": 62.4986875,
+      "elapsed": 2.8833459170127753,
+      "rtf": 0.046134503496777834,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 15,
+      "S": 6,
+      "D": 7,
+      "I": 2,
+      "WER": 9.32,
+      "en": [
+        "coach leaves authland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads",
+        "of february at wei tangi more than forty morey chiefs signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the more e text used a word us",
+        "translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led",
+        "that changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty",
+        "ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "as our",
+          ""
+        ],
+        [
+          "auckland",
+          "authland"
+        ],
+        [
+          "on the sixth",
+          ""
+        ],
+        [
+          "waitangi",
+          "wei tangi"
+        ],
+        [
+          "maori",
+          "morey"
+        ],
+        [
+          "maori",
+          "more e"
+        ],
+        [
+          "usually",
+          "us"
+        ],
+        [
+          "to wars",
+          ""
+        ],
+        [
+          "waitangi",
+          "waytangi"
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.1581562909996137,
+      "p95_tick": 0.023699985400889998
+    },
+    "Karentour-clean": {
+      "sha256": "f92b72245e758a0283926b8bf0cd41ca349873a878d3de9681fc663c55561a06",
+      "duration": 59.9045625,
+      "elapsed": 2.5031398750143126,
+      "rtf": 0.041785462918860525,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        744960,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        46.56,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 13,
+      "S": 6,
+      "D": 7,
+      "I": 0,
+      "WER": 8.07,
+      "en": [
+        "coach leaves auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february but",
+        "more than forty malory chiefs signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the maleri text used a word usually translated as government",
+        "also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led towards that change the lives of families for",
+        "it was not until nineteen seventy five that parliament",
+        "the watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "as our",
+          ""
+        ],
+        [
+          "at waitangi",
+          "but"
+        ],
+        [
+          "maori",
+          "malory"
+        ],
+        [
+          "maori",
+          "maleri"
+        ],
+        [
+          "while",
+          ""
+        ],
+        [
+          "to wars",
+          "towards"
+        ],
+        [
+          "changed",
+          "change"
+        ],
+        [
+          "generations",
+          ""
+        ],
+        [
+          "established",
+          ""
+        ],
+        [
+          "waitangi",
+          "watangi"
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.03821283299475908,
+      "p95_tick": 0.022298391204094513
+    },
+    "Karentour-snr0": {
+      "sha256": "79e391e4f3ee499d2fc8d812736e1d1ab56a3474d136aff64ee9244fe766eae7",
+      "duration": 59.9045625,
+      "elapsed": 2.3850969999912195,
+      "rtf": 0.03981494731709658,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        897280,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        56.08,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 16,
+      "S": 7,
+      "D": 8,
+      "I": 1,
+      "WER": 9.94,
+      "en": [
+        "coach leaves auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february the",
+        "more than forty maleri chiefs signed an agreement with representatives of the british crown although the english version said that the chiefs gave up sovereignty the malry text used a word usually translated as government",
+        "also promising the chiefs continued authority over their lands and other treasures that difference mattered because as more seglars arrived disputes over land and political control led towards that change the lives of families for",
+        "it was not until nineteen seventy five that parliament had established the watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that",
+        "consider historical claims dating back to eighteen forty"
+      ],
+      "differences": [
+        [
+          "as our",
+          ""
+        ],
+        [
+          "at waitangi",
+          "the"
+        ],
+        [
+          "maori",
+          "maleri"
+        ],
+        [
+          "maori",
+          "malry"
+        ],
+        [
+          "while",
+          ""
+        ],
+        [
+          "settlers",
+          "seglars"
+        ],
+        [
+          "to wars",
+          "towards"
+        ],
+        [
+          "changed",
+          "change"
+        ],
+        [
+          "generations",
+          ""
+        ],
+        [
+          "",
+          "had"
+        ],
+        [
+          "waitangi",
+          "watangi"
+        ],
+        [
+          "it could",
+          ""
+        ]
+      ],
+      "first": 1.2,
+      "peak_tick": 0.027633833000436425,
+      "p95_tick": 0.021538350201444702
+    }
+  }
+}

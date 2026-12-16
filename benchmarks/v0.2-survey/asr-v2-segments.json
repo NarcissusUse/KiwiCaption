@@ -1,0 +1,428 @@
+{
+  "model": "v2-segments",
+  "engine": "1.13.8",
+  "settings": {
+    "encoder": "tdt-0.6b-v2-int8/encoder.int8.onnx",
+    "decoder": "tdt-0.6b-v2-int8/decoder.int8.onnx",
+    "joiner": "tdt-0.6b-v2-int8/joiner.int8.onnx",
+    "tokens": "tdt-0.6b-v2-int8/tokens.txt",
+    "num_threads": 2,
+    "decoding_method": "greedy_search",
+    "provider": "cpu"
+  },
+  "loading_seconds": 1.2239975410047919,
+  "reference": [
+    "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+    "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+    "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+    "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+    "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+    "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty."
+  ],
+  "results": {
+    "Danieltour-snr10": {
+      "sha256": "3ea663a8817f4f01d9ce553f5260dc61d11ac5a2c39375c662c688fa293d87c4",
+      "duration": 62.4986875,
+      "elapsed": 3.125518250017194,
+      "rtf": 0.05000934219646123,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 13,
+      "S": 7,
+      "D": 6,
+      "I": 0,
+      "WER": 8.07,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+        "6 of February. At Waitangi, more than 40 Maury chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maury text used a word usually",
+        "Translated as government, while also promising the chiefs continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars.",
+        "That changed the lives of families for generations. It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+        "Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "on the sixth",
+          "6"
+        ],
+        [
+          "forty maori",
+          "40 maury"
+        ],
+        [
+          "maori",
+          "maury"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.5989335000049323,
+        0.6856116669951007,
+        0.8613676250097342,
+        0.6261120420240331,
+        0.3525808750127908
+      ]
+    },
+    "Karentour-snr10": {
+      "sha256": "5d49cc39764d2d9e583a2903f45a85ae9a203a830a2b706d9b58fe0c5ce505be",
+      "duration": 59.9045625,
+      "elapsed": 2.677977917017415,
+      "rtf": 0.04470407269926085,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        744960,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        46.56,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 15,
+      "S": 6,
+      "D": 6,
+      "I": 3,
+      "WER": 9.32,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads. On 6 February, at Waitangi,",
+        "More than 40 Maori chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while all",
+        "Also promising the chiefs continued authority over their lands and other treasures, that difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+        "It was not until 1975 that Parliament established the United States",
+        "Waiting Tribunal to investigate claims that the Crown had broken its promises under the treaty. Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "the sixth of",
+          "6"
+        ],
+        [
+          "forty",
+          "40"
+        ],
+        [
+          "",
+          "all"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "waitangi",
+          "united states waiting"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.6257859169854783,
+        0.6219687080010772,
+        0.634161750000203,
+        0.20672883299994282,
+        0.5889676249935292
+      ]
+    },
+    "Danieltour-clean": {
+      "sha256": "f3bb001708bece91a104c3375a1875fe286a0144309e2651201baf700ac49611",
+      "duration": 62.4986875,
+      "elapsed": 2.686480833013775,
+      "rtf": 0.042984596004736496,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 13,
+      "S": 7,
+      "D": 6,
+      "I": 0,
+      "WER": 8.07,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+        "6 of February, at Waitangi, more than 40 Maury chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maury text used a word usually",
+        "Translated as government, while also promising the chiefs continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars.",
+        "That changed the lives of families for generations. It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+        "Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "on the sixth",
+          "6"
+        ],
+        [
+          "forty maori",
+          "40 maury"
+        ],
+        [
+          "maori",
+          "maury"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.5561110830167308,
+        0.6213518330187071,
+        0.593124250008259,
+        0.5894213750143535,
+        0.32616370799951255
+      ]
+    },
+    "Danieltour-snr0": {
+      "sha256": "c612153950bfa728fd361256696931bbc9bb19842fedc50ebd93931142f10857",
+      "duration": 62.4986875,
+      "elapsed": 3.0225675419787876,
+      "rtf": 0.048362096275682394,
+      "cuts": [
+        207360,
+        431360,
+        655360,
+        879360,
+        999979
+      ],
+      "seconds": [
+        12.96,
+        26.96,
+        40.96,
+        54.96,
+        62.4986875
+      ],
+      "ref": 161,
+      "error_count": 13,
+      "S": 6,
+      "D": 7,
+      "I": 0,
+      "WER": 8.07,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+        "Of February, at Waitangi, more than 40 Maury chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maury text used a word usually",
+        "Translated as government, while also promising the chiefs continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars.",
+        "That changed the lives of families for generations. It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+        "Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "on the sixth",
+          ""
+        ],
+        [
+          "forty maori",
+          "40 maury"
+        ],
+        [
+          "maori",
+          "maury"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.571024499979103,
+        0.668939583003521,
+        0.8073284999991301,
+        0.6416929590050131,
+        0.333284000022104
+      ]
+    },
+    "Karentour-clean": {
+      "sha256": "f92b72245e758a0283926b8bf0cd41ca349873a878d3de9681fc663c55561a06",
+      "duration": 59.9045625,
+      "elapsed": 2.5367824579880107,
+      "rtf": 0.04234706593488619,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        744960,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        46.56,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 13,
+      "S": 6,
+      "D": 6,
+      "I": 1,
+      "WER": 8.07,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads. On 6 February, at Waitangi,",
+        "More than 40 Maori chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while all",
+        "Also promising the chiefs continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+        "It was not until 1975 that Parliament established the",
+        "Waiting Tribunal to investigate claims that the Crown had broken its promises under the treaty. Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "the sixth of",
+          "6"
+        ],
+        [
+          "forty",
+          "40"
+        ],
+        [
+          "",
+          "all"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "waitangi",
+          "waiting"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.5911627080058679,
+        0.5967288329848088,
+        0.5855548749968875,
+        0.19497845799196512,
+        0.5680452089873143
+      ]
+    },
+    "Karentour-snr0": {
+      "sha256": "79e391e4f3ee499d2fc8d812736e1d1ab56a3474d136aff64ee9244fe766eae7",
+      "duration": 59.9045625,
+      "elapsed": 2.676639832992805,
+      "rtf": 0.044681735769171255,
+      "cuts": [
+        225280,
+        449280,
+        673280,
+        897280,
+        958473
+      ],
+      "seconds": [
+        14.08,
+        28.08,
+        42.08,
+        56.08,
+        59.9045625
+      ],
+      "ref": 161,
+      "error_count": 12,
+      "S": 5,
+      "D": 6,
+      "I": 1,
+      "WER": 7.45,
+      "en": [
+        "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads. On 6 February, at Waitangi",
+        "More than 40 Maori chiefs signed an agreement with representatives of the British crown. Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while all",
+        "Also promising the chiefs continued authority over their lands and other treasures, that difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+        "It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty. Ten years later, its powers were extended so that it could.",
+        "consider historical claims dating back to 1840."
+      ],
+      "differences": [
+        [
+          "eighteen forty",
+          "1840"
+        ],
+        [
+          "the sixth of",
+          "6"
+        ],
+        [
+          "forty",
+          "40"
+        ],
+        [
+          "",
+          "all"
+        ],
+        [
+          "nineteen seventy five",
+          "1975"
+        ],
+        [
+          "eighteen forty",
+          "1840"
+        ]
+      ],
+      "chunk_times": [
+        0.7181943749892525,
+        0.5942557079833932,
+        0.5990095000015572,
+        0.5992041660065297,
+        0.16569495800649747
+      ]
+    }
+  }
+}

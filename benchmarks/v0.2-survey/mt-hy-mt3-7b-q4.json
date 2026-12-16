@@ -1,0 +1,222 @@
+{
+ "ref/plain": [
+  {
+   "en": "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+   "zh": "当我们的教练离开奥克兰，向北驶向群岛湾时，请想象，如果在1840年，这段旅程会是多么不同——那时大多数游客都是乘船抵达，道路也非常少。",
+   "sec": 20.59,
+   "tok_s": 2.3,
+   "prompt_ms": 1285
+  },
+  {
+   "en": "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+   "zh": "2月6日，在怀唐伊，四十多位毛利酋长与英国王室代表签署了一项协议。",
+   "sec": 12.84,
+   "tok_s": 2.0,
+   "prompt_ms": 762
+  },
+  {
+   "en": "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+   "zh": "尽管英文版本称酋长们放弃了主权，但毛利语文本使用了一个通常译为“政府”的词，同时还承诺酋长们将继续对其土地和其他珍宝拥有权力。",
+   "sec": 18.51,
+   "tok_s": 2.5,
+   "prompt_ms": 3387
+  },
+  {
+   "en": "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+   "zh": "这种差异至关重要，因为随着更多定居者到来，土地与政治控制权的争端引发了战争，这些战争改变了数代家庭的生活。",
+   "sec": 12.44,
+   "tok_s": 2.6,
+   "prompt_ms": 1259
+  },
+  {
+   "en": "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+   "zh": "直到1975年，议会才设立怀唐伊法庭，以调查有关王室违反条约所作承诺的申诉。",
+   "sec": 11.61,
+   "tok_s": 2.7,
+   "prompt_ms": 1278
+  },
+  {
+   "en": "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty.",
+   "zh": "十年后，其职权得到扩展，使其能够审议可追溯至1840年的历史主张。",
+   "sec": 9.79,
+   "tok_s": 2.6,
+   "prompt_ms": 1289
+  }
+ ],
+ "ref/gloss": [
+  {
+   "en": "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+   "zh": "当我们的大巴离开奥克兰，向北驶向岛屿湾时，请想象在1840年，这段旅程会有多么不同——那时大多数游客都是乘船抵达的，道路也非常少。",
+   "sec": 20.81,
+   "tok_s": 2.5,
+   "prompt_ms": 4004
+  },
+  {
+   "en": "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+   "zh": "2月6日，在怀唐伊，四十多位毛利酋长与英国王室代表签署了一项协议。",
+   "sec": 14.79,
+   "tok_s": 2.2,
+   "prompt_ms": 3557
+  },
+  {
+   "en": "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+   "zh": "尽管英文版本称酋长们放弃了主权，但毛利文本使用了一个通常译为“政府”的词，同时还承诺让酋长们继续对其土地和其他珍宝拥有权力。",
+   "sec": 21.36,
+   "tok_s": 2.2,
+   "prompt_ms": 3720
+  },
+  {
+   "en": "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+   "zh": "这种差异至关重要，因为随着更多定居者到来，土地与政治控制权的争端引发了战争，这些战争改变了数代家庭的生活。",
+   "sec": 11.84,
+   "tok_s": 2.5,
+   "prompt_ms": 316
+  },
+  {
+   "en": "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+   "zh": "直到1975年，议会才设立怀唐伊法庭，以调查有关英国王室违反该条约下所作承诺的申诉。",
+   "sec": 14.07,
+   "tok_s": 2.8,
+   "prompt_ms": 3443
+  },
+  {
+   "en": "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty.",
+   "zh": "十年后，其职权得到扩展，使其能够审议可追溯至1840年的历史主张。",
+   "sec": 9.5,
+   "tok_s": 2.4,
+   "prompt_ms": 292
+  }
+ ],
+ "ref/ctx": [
+  {
+   "en": "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+   "zh": "当我们的大巴离开奥克兰，向北驶向岛屿湾时，请想象一下，如果在1840年，这段旅程会是多么不同——那时大多数游客都是乘船抵达的，道路也非常稀少。",
+   "sec": 22.25,
+   "tok_s": 2.3,
+   "prompt_ms": 2254
+  },
+  {
+   "en": "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+   "zh": "2月6日，在怀唐伊，四十多位毛利酋长与英国王室代表签署了一项协议。",
+   "sec": 16.9,
+   "tok_s": 2.3,
+   "prompt_ms": 6167
+  },
+  {
+   "en": "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+   "zh": "尽管英文版本称这些酋长放弃了主权，但毛利文本使用了一个通常译为政府的词，同时还承诺让这些酋长继续对其土地和其他珍宝拥有管辖权。",
+   "sec": 19.52,
+   "tok_s": 2.4,
+   "prompt_ms": 4138
+  },
+  {
+   "en": "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+   "zh": "这一差异至关重要，因为随着更多定居者到来，围绕土地和政治控制的争端引发了战争，这些战争改变了数代家庭的生活。",
+   "sec": 14.93,
+   "tok_s": 2.4,
+   "prompt_ms": 3446
+  },
+  {
+   "en": "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+   "zh": "直到1975年，议会才设立怀唐伊法庭，以调查有关英国王室违反该条约下所作承诺的诉求。",
+   "sec": 15.98,
+   "tok_s": 2.7,
+   "prompt_ms": 4690
+  },
+  {
+   "en": "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty.",
+   "zh": "十年后，其职权得到扩展，使其能够审理可追溯至1840年的历史性诉求。",
+   "sec": 10.21,
+   "tok_s": 3.3,
+   "prompt_ms": 3181
+  }
+ ],
+ "v2-Karen-snr0/ctx": [
+  {
+   "en": "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+   "zh": "当我们的大巴离开奥克兰，向北驶向岛屿湾时，请想象一下，如果在1840年，这段旅程会是多么不同——那时大多数游客都是乘船抵达的，而且道路非常稀少。",
+   "sec": 14.24,
+   "tok_s": 3.5,
+   "prompt_ms": 1004
+  },
+  {
+   "en": "On 6 February, at Waitangi, more than 40 Maori chiefs signed an agreement with representatives of the British Crown.",
+   "zh": "2月6日，在怀唐伊，40多位毛利酋长与英国王室代表签署了一项协议。",
+   "sec": 10.41,
+   "tok_s": 3.6,
+   "prompt_ms": 2437
+  },
+  {
+   "en": "Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+   "zh": "尽管英文版本称这些酋长放弃了主权，但毛利文本使用了一个通常译为政府的词，同时还承诺让这些酋长继续对其土地和其他珍宝拥有权力。",
+   "sec": 13.71,
+   "tok_s": 3.8,
+   "prompt_ms": 3582
+  },
+  {
+   "en": "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+   "zh": "这一差异至关重要，因为随着更多定居者到来，围绕土地和政治控制的争端引发了战争，这些战争改变了数代家庭的生活。",
+   "sec": 8.94,
+   "tok_s": 4.1,
+   "prompt_ms": 1968
+  },
+  {
+   "en": "It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+   "zh": "直到1975年，议会才设立怀唐伊法庭，以调查有关英国王室违反条约所作承诺的申诉。",
+   "sec": 8.42,
+   "tok_s": 3.9,
+   "prompt_ms": 962
+  },
+  {
+   "en": "Ten years later, its powers were extended so that it could consider historical claims dating back to 1840.",
+   "zh": "十年后，其职权得到扩展，使其能够审理可追溯至1840年的历史性诉求。",
+   "sec": 8.19,
+   "tok_s": 3.9,
+   "prompt_ms": 2249
+  }
+ ],
+ "v2-Daniel-snr0/ctx": [
+  {
+   "en": "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+   "zh": "当我们的大巴离开奥克兰，向北驶向岛屿湾时，请想象一下，如果在1840年，这段旅程会是多么不同——那时大多数游客都是乘船抵达的，而且道路非常稀少。",
+   "sec": 13.89,
+   "tok_s": 3.4,
+   "prompt_ms": 266
+  },
+  {
+   "en": "On the 6th of February, at Waitangi, more than 40 Maury chiefs signed an agreement with representatives of the British crown.",
+   "zh": "2月6日，在怀唐伊，四十多位莫里酋长与英国王室代表签署了一项协议。",
+   "sec": 9.28,
+   "tok_s": 3.7,
+   "prompt_ms": 2437
+  },
+  {
+   "en": "Although the English version said that the chiefs gave up sovereignty, the Maury text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+   "zh": "尽管英文版本称这些酋长放弃了主权，但毛利语文本使用了一个通常译为政府的词，同时还承诺让这些酋长继续对其土地和其他珍宝拥有管辖权。",
+   "sec": 13.44,
+   "tok_s": 3.7,
+   "prompt_ms": 3005
+  },
+  {
+   "en": "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+   "zh": "这一差异至关重要，因为随着更多定居者到来，围绕土地和政治控制的争端引发了战争，这些战争改变了数代家庭的生活。",
+   "sec": 11.51,
+   "tok_s": 3.2,
+   "prompt_ms": 2606
+  },
+  {
+   "en": "It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+   "zh": "直到1975年，议会才设立怀唐伊法庭，以调查有关英国王室违反条约所作承诺的申诉。",
+   "sec": 8.83,
+   "tok_s": 3.4,
+   "prompt_ms": 241
+  },
+  {
+   "en": "Ten years later, its powers were extended so that it could consider historical claims dating back to 1840.",
+   "zh": "十年后，其职权得到扩展，使其能够审理可追溯至1840年的历史性诉求。",
+   "sec": 7.06,
+   "tok_s": 3.4,
+   "prompt_ms": 253
+  }
+ ]
+}
