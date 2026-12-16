@@ -5,12 +5,14 @@ import android.app.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.media.*;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.WindowManager;
 
+import java.io.IOException;
 import java.util.Locale;
 import java.util.concurrent.*;
 import java.util.function.*;
@@ -19,18 +21,20 @@ public final class MainActivity extends Activity {
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService capture=Executors.newSingleThreadExecutor();
     private final ExecutorService translations=Executors.newSingleThreadExecutor();
+    private final ExecutorService downloads=Executors.newSingleThreadExecutor();
     private CaptionUi ui;
     private History history;
+    private ModelStore store;
     private SpeechEngine speech;
-    private Translator translator;
-    private volatile boolean listening, destroyed;
-    private boolean ready, front, stopping, permissionStart;
-    private volatile int segment;
-    private int count, previews, lastPreview;
-    private volatile int newestDraft;
+    private Refiner refiner;
+    private Pipeline pipeline;
+    private LlmTranslator translator;
+    private volatile boolean listening, destroyed, cancelDownload;
+    private boolean ready, loading, downloading, front, stopping, permissionStart;
+    private int count;
     private long start;
-    private String partial="", preview="", lastRequest="";
-    private long previewTime;
+    private String partial="", lastEnglish=null;
+    private String heard="";   // capture thread: last streaming draft
     private final Runnable tick=new Runnable() {
         public void run() {
             if(!listening)return;
@@ -42,29 +46,90 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        store=new ModelStore(getApplicationContext());
         ui=new CaptionUi(this,this::toggle,()->history.show());
-        history=new History(this,(en,callback)->translate(en,()->false,callback),this::refreshLine);
+        history=new History(this,(en,callback)->translate(en,null,zh->{},callback),this::refreshLine);
         history.setOnCurrentDeleted(ui::clear);
         ui.setOnLineClick(history::edit);
         setContentView(ui.root());
         prepare();
     }
+
+    // ---- models ----------------------------------------------------------------------------
+
     private void prepare(){
-        ui.status("正在加载本机模型…",false,false);
+        if(ready||loading||downloading)return;
+        if(!store.allReady()){offerDownload(null);return;}
+        loading=true;
+        ui.setup("正在加载本机模型…","加载中","mic","正在加载模型","识别和翻译模型约 2 GB，需要十几秒",false);
         capture.execute(()->{
             try {
-                if(speech==null)speech=new SpeechEngine(getApplicationContext());
-                if(translator==null)translator=Translator.open(getApplicationContext());
-                post(()->{ready=true;ui.status("离线就绪",false,true);});
+                if(speech==null)speech=new SpeechEngine(store.file("stream"));
+                if(refiner==null)refiner=new Refiner(store.file("parakeet"),2);
+                if(pipeline==null)pipeline=new Pipeline(refiner,en->post(()->commit(en)));
+                if(translator==null)translator=new LlmTranslator(store.file(ModelStore.MT_FILE),4);
+                post(()->{loading=false;ready=true;ui.status("离线就绪",false,true);});
             } catch(Exception | LinkageError e){
                 Log.e("Kiwi","Model initialization",e);
-                post(()->ui.status("模型加载失败，点击重试",false,true));
+                post(()->{loading=false;ui.setup("模型加载失败，点击重试","重新加载","mic","模型加载失败",String.valueOf(e.getMessage()),true);});
             }
         });
     }
+    private void offerDownload(String problem){
+        long missing=store.missingBytes();
+        String size=gb(missing);
+        ui.setup(problem!=null?problem:"需要下载模型","下载模型（"+size+"）","down","首次使用需下载模型",
+                "共约 "+gb(ModelStore.totalBytes())+"，建议连接 Wi-Fi，可随时暂停和续传。\n下载完成后，识别和翻译全程在手机上离线运行，不上传录音和文字。",true);
+    }
+    private void confirmDownload(){
+        ConnectivityManager cm=getSystemService(ConnectivityManager.class);
+        boolean metered=cm!=null && cm.isActiveNetworkMetered();
+        new AlertDialog.Builder(this).setTitle("下载离线模型")
+            .setMessage("需要下载约 "+gb(store.missingBytes())+"：\n· 英语实时识别 137 MB\n· 英语高精度复核 660 MB\n· 英译中翻译 1.35 GB\n\n"
+                +(metered?"当前是计费网络（如移动数据），建议改用 Wi-Fi。\n\n":"")
+                +"文件来自 Hugging Face（失败时改用镜像），每个文件都会核对 SHA-256。")
+            .setNegativeButton("取消",null).setPositiveButton(metered?"仍然下载":"开始下载",(d,w)->startDownload()).show();
+    }
+    private void startDownload(){
+        if(downloading)return;
+        downloading=true;cancelDownload=false;
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        ui.setup("正在连接…","暂停下载","stop","正在下载模型","请保持 App 在前台，可以随时暂停。",true);
+        downloads.execute(()->{
+            String problem=null;
+            try{
+                long[] shown={-1};
+                store.download((done,total,file)->{
+                    int pct=(int)(done*100/Math.max(1,total));
+                    if(pct==shown[0])return;
+                    shown[0]=pct;
+                    String label=String.format(Locale.ROOT,"正在下载 %d%% · %s / %s",pct,gb(done),gb(total));
+                    post(()->{if(downloading)ui.setup(label,"暂停下载","stop","正在下载模型","请保持 App 在前台，可以随时暂停。",true);});
+                },()->cancelDownload||destroyed);
+            }catch(InterruptedException e){
+                problem="下载已暂停";
+            }catch(IOException e){
+                Log.e("Kiwi","Download",e);
+                problem="下载失败，请检查网络后重试";
+            }
+            String result=problem;
+            post(()->{
+                downloading=false;
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                if(result==null && store.allReady())prepare(); else offerDownload(result);
+            });
+        });
+    }
+    private static String gb(long bytes){
+        return bytes>=1e9?String.format(Locale.ROOT,"%.2f GB",bytes/1e9):String.format(Locale.ROOT,"%.0f MB",bytes/1e6);
+    }
+
+    // ---- listening -------------------------------------------------------------------------
+
     private void post(Runnable action){main.post(()->{if(!destroyed)action.run();});}
     private void toggle(){
-        if(!ready){prepare();return;}
+        if(downloading){cancelDownload=true;ui.setup("正在暂停…","暂停中","stop","正在下载模型","",false);return;}
+        if(!ready){ if(store.allReady())prepare(); else confirmDownload(); return; }
         if(listening){stopListening();return;}
         if(stopping || !front)return;
         if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
@@ -87,7 +152,8 @@ public final class MainActivity extends Activity {
     }
     private void begin(){
         if(listening||stopping||!front)return;
-        count=0;segment++; resetDraft();history.begin();ui.clear();
+        count=0;partial="";lastEnglish=null;
+        pipeline.reset();history.begin();ui.clear();
         listening=true;start=SystemClock.elapsedRealtime();tick.run();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ui.status("正在聆听",true,true);
@@ -104,7 +170,6 @@ public final class MainActivity extends Activity {
             if(mic.getState()!=AudioRecord.STATE_INITIALIZED)throw new IllegalStateException("Mic failed");
             if(listening)mic.startRecording();
             short[] buf=new short[1280];
-            String last="";
             while(listening){
                 int n=mic.read(buf,0,buf.length,AudioRecord.READ_BLOCKING);
                 if(n<=0)throw new IllegalStateException("AudioRecord.read "+n);
@@ -112,25 +177,15 @@ public final class MainActivity extends Activity {
                 for(int i=0;i<n;i++)sum+=(double)buf[i]*buf[i];
                 float level=(float)Math.min(1,Math.sqrt(sum/n)/3900);
                 post(()->ui.level(level));
-                String current=speech.accept(buf,n);
-                if(speech.isEndpoint()){
-                    String en=speech.finishSegment();
-                    if(!en.isEmpty()||!last.isEmpty())post(()->commit(en));
-                    last="";
-                }else if(!current.equals(last)){
-                    last=current;
-                    post(()->draft(current));
-                }
+                feed(buf,n);
             }
         }catch(Exception | LinkageError e) {
             Log.e("Kiwi","Microphone or recognizer",e);
             result="录音中断，请检查麦克风后重试";
         }finally{
             if(mic!=null)mic.release();
-            try {
-                String en=speech.finishSegment();
-                if(!en.isEmpty())post(()->commit(en));
-            }catch(RuntimeException e){ Log.e("Kiwi","Final segment",e); }
+            try { finishFeed(); }
+            catch(Exception e){ Log.e("Kiwi","Final segment",e); }
             String message=result;
             post(()->{
                 stopListening();
@@ -142,6 +197,24 @@ public final class MainActivity extends Activity {
             });
         }
     }
+    /** Capture thread (and the instrumentation test): one block of 16 kHz PCM. */
+    void feed(short[] buf,int n){
+        pipeline.accept(buf,n);
+        String current=speech.accept(buf,n);
+        if(speech.isEndpoint()){
+            pipeline.pause(speech.finishSegment());
+            heard="";
+            post(()->draft(""));
+        }else if(!current.equals(heard)){
+            heard=current;
+            post(()->draft(current));
+        }
+    }
+    /** Capture thread: flush the last words and wait until they are committed. */
+    void finishFeed() throws Exception {
+        heard="";
+        pipeline.finish(speech.finishSegment()).get(120,TimeUnit.SECONDS);
+    }
     private void stopListening(){
         if(!listening)return;
         listening=false; stopping=true;
@@ -149,32 +222,22 @@ public final class MainActivity extends Activity {
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ui.status("正在完成最后一句…",false,false);
     }
-    private void resetDraft(){
-        partial=preview=lastRequest="";previewTime=0;previews=lastPreview=newestDraft=0;
-    }
     void draft(String en){
         partial=en;
-        ui.draft(en,preview);
-        long now=SystemClock.elapsedRealtime();
-        if(en.isEmpty() || now-previewTime<660 || en.equals(lastRequest))return;
-        if(en.indexOf(' ')<0 && en.length()<6)return;
-        final int token=segment, req=++previews;
-        previewTime=now; lastRequest=en;newestDraft=req;
-        translate(en,()->segment!=token || !listening,zh->{
-            if(segment!=token || req<=lastPreview)return;
-            lastPreview=req;preview=zh;ui.draft(partial,preview);
-        },req);
+        String held=pipeline.pending();
+        String shown=held.isEmpty()?en:en.isEmpty()?held:held+" "+en;
+        ui.draft(Glossary.withMacrons(shown),"");
     }
     void commit(String raw){
-        segment++;
-        String en=English.finish(raw);
-        String initial=raw.equals(lastRequest)&&lastPreview==previews?preview:"";
-        resetDraft();
-        if(en.isEmpty()){ui.draft("","");return;}
+        String en=Glossary.withMacrons(raw.trim());
+        if(en.isEmpty())return;
         int index=count++;
-        ui.commit(en,initial.isEmpty()?"正在翻译…":initial);
-        history.append(en,initial);
-        translate(en,()->false,zh->{
+        ui.commit(en,"…");
+        draft(partial);
+        history.append(en,"");
+        String previous=lastEnglish;
+        lastEnglish=en;
+        translate(en,previous,zh->ui.update(index,en,zh),zh->{
             history.translated(index,en,zh);
             if(history.english(index).isEmpty())ui.update(index,en,zh);
             else refreshLine(index);
@@ -183,20 +246,21 @@ public final class MainActivity extends Activity {
     private void refreshLine(int index){
         ui.update(index,history.english(index),history.chinese(index));
     }
-    private void translate(String en,BooleanSupplier cancel,Consumer<String> callback){
-        translate(en,cancel,callback,0);
-    }
-    private void translate(String en,BooleanSupplier cancel,Consumer<String> callback,int previewId){
+    private void translate(String en,String previous,Consumer<String> partialZh,Consumer<String> callback){
         translations.execute(()->{
-            // Skip superseded queued drafts, but let an in-flight draft finish to avoid starvation.
-            if(destroyed||cancel.getAsBoolean()||(previewId!=0 && previewId!=newestDraft))return;
+            if(destroyed)return;
             try{
-                String zh=translator.translate(en,()->destroyed||cancel.getAsBoolean());
-                if(!destroyed&&!cancel.getAsBoolean())
-                    post(()->callback.accept(zh.isEmpty()?"未能翻译，点按重试":zh));
+                long[] last={0};
+                String zh=translator.translate(en,previous,text->{
+                    long now=SystemClock.uptimeMillis();
+                    if(now-last[0]<120 || text.isEmpty())return;
+                    last[0]=now;
+                    post(()->partialZh.accept(text));
+                },()->destroyed);
+                if(!destroyed)post(()->callback.accept(zh.isEmpty()?"未能翻译，点按重试":zh));
             }catch(Exception e){
                 Log.e("Kiwi","Translation",e);
-                if(!cancel.getAsBoolean())post(()->callback.accept("翻译失败，点按重试"));
+                post(()->callback.accept("翻译失败，点按重试"));
             }
         });
     }
@@ -211,12 +275,15 @@ public final class MainActivity extends Activity {
         super.onActivityResult(code,result,data);history.onActivityResult(code,result,data);
     }
     @Override protected void onDestroy(){
-        destroyed=true; listening=false;main.removeCallbacksAndMessages(null);
+        destroyed=true; listening=false; cancelDownload=true; main.removeCallbacksAndMessages(null);
+        if(translator!=null)translator.cancel();
         capture.execute(()->{
             if(speech!=null)speech.close();
-            translations.execute(()->{try{if(translator!=null)translator.close();}catch(Exception ignored){}});
+            if(pipeline!=null)pipeline.close();
+            if(refiner!=null)refiner.close();
+            translations.execute(()->{if(translator!=null)translator.close();});
             translations.shutdown();
         });
-        capture.shutdown();super.onDestroy();
+        capture.shutdown();downloads.shutdown();super.onDestroy();
     }
 }

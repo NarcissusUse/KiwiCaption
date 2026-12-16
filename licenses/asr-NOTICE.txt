@@ -5,12 +5,21 @@ https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8
 Static build includes ONNX Runtime, Microsoft, MIT License.
 For license terms see asr-Apache-2.0.txt and asr-onnxruntime-MIT.txt.
 
-NVIDIA FastConformer Hybrid Large Streaming 480ms, English
+The APK contains no model weights. On first launch the app downloads the
+files below into its own storage, from the pinned revisions listed, and
+checks each against a SHA-256 recorded in the app.
+
+1. Live draft: NVIDIA FastConformer Hybrid Large Streaming 480ms, English
 Copyright NVIDIA Corporation. The model card specifies NVIDIA NGC Terms of Use.
 https://ngc.nvidia.com/legal/terms
 https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_fastconformer_hybrid_large_streaming_480ms
-https://github.com/k2-fsa/sherpa-onnx/blob/v1.13.8/scripts/nemo/fast-conformer-hybrid-transducer-ctc/export-onnx-transducer.py
-Converted by the sherpa-onnx project to streaming transducer ONNX, INT8,
-480 ms context. KiwiCaption only shortens decoder and joiner filenames.
-https://huggingface.co/csukuangfj/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8
-https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8.tar.bz2
+Converted by the sherpa-onnx project to streaming transducer ONNX, INT8.
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8/tree/df8ed95e44a70924450381e610770f9d656d1e15
+
+2. Final text: NVIDIA Parakeet TDT 0.6B v2, English
+Copyright NVIDIA Corporation. Creative Commons Attribution 4.0 (CC-BY-4.0).
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+https://creativecommons.org/licenses/by/4.0/
+Converted by the sherpa-onnx project to ONNX, INT8. Not modified by KiwiCaption;
+the app adds a hotword list of New Zealand names at decoding time.
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tree/84b478d541cdbf0c296a7ab5f1e20a6f8f998114

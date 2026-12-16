@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.22)
+project(kiwi_llm C CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+# llama.cpp source is restored by tools/bootstrap.py (pinned tag, SHA-256 verified).
+set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../tools/llama.cpp)
+if(NOT EXISTS ${LLAMA_SRC}/CMakeLists.txt)
+    message(FATAL_ERROR "Run python3 tools/bootstrap.py first: ${LLAMA_SRC} is missing")
+endif()
+
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_COMMON OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_APP OFF CACHE BOOL "" FORCE)
+set(LLAMA_OPENSSL OFF CACHE BOOL "" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_HTML OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_IS_DEV OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
+set(GGML_BACKEND_DL OFF CACHE BOOL "" FORCE)
+# Dimensity 9200+ (Cortex-X3/A715/A510) and Apple-silicon emulators both have dotprod, fp16 and i8mm.
+set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16+i8mm" CACHE STRING "" FORCE)
+add_subdirectory(${LLAMA_SRC} llama-build EXCLUDE_FROM_ALL)
+
+add_library(kiwi_llm SHARED kiwi_llm.cpp)
+target_link_libraries(kiwi_llm PRIVATE llama ggml log)
+target_compile_options(kiwi_llm PRIVATE -O2 -fvisibility=hidden)
+target_link_options(kiwi_llm PRIVATE -Wl,--gc-sections -Wl,--exclude-libs,ALL -s)

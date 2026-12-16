@@ -1,0 +1,14 @@
+INSTRUMENTATION_RESULT: audioMillis=59904
+INSTRUMENTATION_RESULT: feedMillis=59906
+INSTRUMENTATION_RESULT: loadMillis=5623
+INSTRUMENTATION_RESULT: tailMillis=5824
+INSTRUMENTATION_RESULT: transcript=As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, | 当我们的大巴离开奥克兰，向北驶向岛屿湾时，想象一下，如果是在1840年，这段旅程会有多么不同，
+When most visitors arrived by sea and there were very few roads, on the 6th of February, at Waitangi, | 当大多数游客乘船抵达，且当时道路极少时，在2月6日，在怀唐伊，
+More than 40 Māori chiefs signed an agreement with representatives of the British Crown. | 超过40位毛利酋长与英国王室代表签署了一项协议。
+Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, | 尽管英文版本称这些首领放弃了主权，但毛利文本使用了通常翻译为政府的一个词，
+While also promising the chiefs continued authority over their lands and other treasures, that difference mattered because, as more settlers arrived, | 同时承诺酋长继续对其土地及其他珍宝拥有权威，这种差异很重要，因为随着更多定居者到来，
+Disputes over land and political control led to wars that changed the lives of families for generations. | 土地和政治控制的争端引发了战争，这些战争改变了数代人的生活。
+It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty. | 直到1975年，议会才设立了怀唐伊法庭，以调查英国王室违反该条约承诺的主张。
+Ten years later, its powers were extended so that it could consider historical claims dating back to 1840. | 十年后，其职权得到扩大，使其能够审理可追溯至1840年的历史诉求。
+
+INSTRUMENTATION_CODE: -1

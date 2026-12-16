@@ -14,7 +14,7 @@ if [[ ! -e .signing ]]; then
      keytool -genkeypair -alias kiwi -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=KiwiCaption Local" -storetype PKCS12 -keystore .signing/kiwi.p12 -storepass:file .signing/pass)
 fi
 ./gradlew :app:assembleRelease
-out=artifacts/KiwiCaption-0.1.0-arm64.apk
+out=artifacts/KiwiCaption-0.2.0-arm64.apk
 "$BT/apksigner" sign --ks .signing/kiwi.p12 --ks-pass file:.signing/pass --v4-signing-enabled false --out "$out" app/build/outputs/apk/release/app-release-unsigned.apk
 "$BT/apksigner" verify --verbose "$out"
 "$BT/zipalign" -c -P 16 4 "$out"

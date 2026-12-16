@@ -241,6 +241,17 @@ public final class CaptionUi {
         if (!running) meter.reset();
     }
 
+    /** Model download and loading states: custom button, icon and welcome text. */
+    public void setup(String label, String button, String icon, String title, String detail, boolean enabled) {
+        status(label, false, enabled);
+        actionIcon.kind = icon;
+        actionIcon.invalidate();
+        actionText.setText(button);
+        action.setContentDescription(button);
+        heading.setText(title);
+        hint.setText(detail);
+    }
+
     public void timer(String elapsed) { clock.setText(elapsed); }
 
     public void level(float normalized) {

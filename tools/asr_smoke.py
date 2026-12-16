@@ -1,4 +1,5 @@
-"""Run with sherpa-onnx==1.13.8 and numpy. Takes a 16 kHz, PCM16 mono WAV path."""
+"""Run with sherpa-onnx==1.13.8 and numpy. Takes a 16 kHz, PCM16 mono WAV path and the
+streaming model folder (the app's models/stream, e.g. pulled with adb)."""
 import argparse
 import sys
 import time
@@ -8,11 +9,12 @@ from pathlib import Path
 import numpy as np
 import sherpa_onnx
 
-assets = Path(__file__).resolve().parents[1] / "app/src/main/assets/asr"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("path")
+parser.add_argument("--models", default="models/stream", help="folder with encoder/decoder/joiner.int8.onnx and tokens.txt")
 parser.add_argument("--expected", help="optional expected English text, case insensitive")
 args = parser.parse_args()
+assets = Path(args.models)
 
 with wave.open(args.path, "rb") as wav:
     if not wav.getnframes():
@@ -23,10 +25,10 @@ with wave.open(args.path, "rb") as wav:
 
 model = sherpa_onnx.OnlineRecognizer.from_transducer(
     tokens=str(assets / "tokens.txt"), encoder=str(assets / "encoder.int8.onnx"),
-    decoder=str(assets / "decoder.onnx"), joiner=str(assets / "joiner.onnx"),
+    decoder=str(assets / "decoder.int8.onnx"), joiner=str(assets / "joiner.int8.onnx"),
     num_threads=2, model_type="", decoding_method="greedy_search",
     max_active_paths=4, enable_endpoint_detection=True, rule2_min_trailing_silence=0.68,
-    rule3_min_utterance_length=14.0,
+    rule3_min_utterance_length=10.0,
 )
 stream = model.create_stream()
 stream.accept_waveform(16000, np.zeros(1280, dtype=np.float32))

@@ -1,6 +1,6 @@
 package nz.kiwi.caption;
 
-import android.content.Context;
+import java.io.File;
 
 import com.k2fsa.sherpa.onnx.OnlineModelConfig;
 import com.k2fsa.sherpa.onnx.OnlineRecognizer;
@@ -26,21 +26,21 @@ public final class SpeechEngine implements AutoCloseable {
     private String draft = "";
     private boolean hasAudio;
 
-    public SpeechEngine(Context context) {
+    public SpeechEngine(File dir) {
         OnlineRecognizerConfig config = new OnlineRecognizerConfig();
         config.getFeatConfig().setSampleRate(RATE);
         config.getFeatConfig().setFeatureDim(80);
         OnlineModelConfig model = config.getModelConfig();
-        model.getTransducer().setEncoder("asr/encoder.int8.onnx");
-        model.getTransducer().setDecoder("asr/decoder.onnx");
-        model.getTransducer().setJoiner("asr/joiner.onnx");
-        model.setTokens("asr/tokens.txt");
+        model.getTransducer().setEncoder(new File(dir, "encoder.int8.onnx").getPath());
+        model.getTransducer().setDecoder(new File(dir, "decoder.int8.onnx").getPath());
+        model.getTransducer().setJoiner(new File(dir, "joiner.int8.onnx").getPath());
+        model.setTokens(new File(dir, "tokens.txt").getPath());
         model.setNumThreads(2);
         config.setDecodingMethod("greedy_search");
         config.setEnableEndpoint(true);
         config.getEndpointConfig().getRule2().setMinTrailingSilence(0.68f);
-        config.getEndpointConfig().getRule3().setMinUtteranceLength(14f);
-        recognizer = new OnlineRecognizer(context.getAssets(), config);
+        config.getEndpointConfig().getRule3().setMinUtteranceLength(10f);  // second pass at least every 10 s of speech
+        recognizer = new OnlineRecognizer(null, config);
         try {
             stream = newStream();
         } catch (RuntimeException | Error e) {
