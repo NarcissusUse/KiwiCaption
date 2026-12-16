@@ -1,0 +1,16 @@
+KiwiCaption • English speech recognition
+
+sherpa-onnx 1.13.8 Android SDK, k2-fsa contributors, Apache License 2.0
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8
+Static build includes ONNX Runtime, Microsoft, MIT License.
+For license terms see asr-Apache-2.0.txt and asr-onnxruntime-MIT.txt.
+
+NVIDIA FastConformer Hybrid Large Streaming 480ms, English
+Copyright NVIDIA Corporation. The model card specifies NVIDIA NGC Terms of Use.
+https://ngc.nvidia.com/legal/terms
+https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_fastconformer_hybrid_large_streaming_480ms
+https://github.com/k2-fsa/sherpa-onnx/blob/v1.13.8/scripts/nemo/fast-conformer-hybrid-transducer-ctc/export-onnx-transducer.py
+Converted by the sherpa-onnx project to streaming transducer ONNX, INT8,
+480 ms context. KiwiCaption only shortens decoder and joiner filenames.
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8
+https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8.tar.bz2

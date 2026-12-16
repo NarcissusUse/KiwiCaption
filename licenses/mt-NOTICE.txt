@@ -1,0 +1,12 @@
+KiwiCaption • Offline English → Simplified Chinese
+Helsinki-NLP / Language Technology Research Group, University of Helsinki
+OPUS-MT en-zh, Marian translation model. Apache License 2.0.
+https://huggingface.co/Helsinki-NLP/opus-mt-en-zh
+https://github.com/Helsinki-NLP/Opus-MT
+ONNX quantization and conversion provided by Xenova.
+https://huggingface.co/Xenova/opus-mt-en-zh/tree/046f55aec303cdee3e0318604406d4df20f1e8ea
+The English SentencePiece vocabulary, scores, normalization table and
+joint output labels are repacked as tokens.bin for the Java tokenizer.
+Microsoft ONNX Runtime Android 1.22.0, MIT license.
+Kotlin standard library 2.2.10, JetBrains and contributors, Apache 2.0.
+See asr-Apache-2.0.txt and asr-onnxruntime-MIT.txt for license texts.

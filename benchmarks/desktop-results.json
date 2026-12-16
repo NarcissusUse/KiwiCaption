@@ -1,0 +1,152 @@
+{
+  "reference": {
+    "en": [
+      "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in eighteen forty, when most visitors arrived by sea and there were very few roads.",
+      "On the sixth of February, at Waitangi, more than forty Māori chiefs signed an agreement with representatives of the British Crown.",
+      "Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures.",
+      "That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+      "It was not until nineteen seventy five that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty.",
+      "Ten years later, its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "当我们的教练离开奥克兰 向北向群岛湾方向走去时 想象一下1840年的旅程会有多不同 当大多数游客乘船抵达时 道路很少",
+      "2月6日，在威坦哲，40多名毛利人酋长与英国王室代表签署了一项协议。",
+      "虽然英文本说酋长放弃主权，但毛利人文本使用了通常译为政府的一个词，同时向酋长保证继续对其土地和其他宝藏拥有权力。",
+      "这一区别很重要，因为随着更多的定居者的到来，关于土地和政治控制的争端导致战争，使家庭的生活代代相传。",
+      "直到十九十五岁，议会才设立威坦哲法庭，调查关于王国政府违反条约承诺的指控。",
+      "十年后，它的权力得到扩大，以便它能够审议可追溯到1840年的历史索赔。"
+    ]
+  },
+  "Danieltour-clean": {
+    "seconds": 62.5,
+    "ref": 161,
+    "S": 4,
+    "D": 6,
+    "I": 0,
+    "WER": 6.21,
+    "en": [
+      "As our coach leaves Auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads.",
+      "Of february at weightangi more than forty morey chiefs signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the maury text used a word.",
+      "Translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led.",
+      "That changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty.",
+      "Ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "假设1840年的旅程 大部分游客从海上抵达 道路很少",
+      "四十多名酋长与英国王位的代表签署了协议，",
+      "身为政府， 也承诺酋长继续掌权， 管理他们的土地和其他重要宝藏， 因为随着更多定居者来到，",
+      "这改变了几代人的家庭生活，直到第175个议会才成立Wattangi法庭，调查关于王室违反条约承诺的指控。",
+      "十年后，它的权力得到扩大，以便它能够审议可追溯到1840年的历史索赔。"
+    ]
+  },
+  "Danieltour-snr10": {
+    "seconds": 62.5,
+    "ref": 161,
+    "S": 6,
+    "D": 7,
+    "I": 1,
+    "WER": 8.7,
+    "en": [
+      "Coach leaves Auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads.",
+      "Of february at weytangi more than forty morey chief signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the more e text used a word us.",
+      "Translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led.",
+      "That changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty.",
+      "Ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "教练离开奥克兰，往北向海边的岛屿方向走 想象1840年的旅程会有多不同 当大多数游客从海上抵达时 道路很少",
+      "英国王位代表签署协议， 虽然英文版说， 酋长放弃主权，",
+      "身为政府， 也承诺酋长继续掌权， 管理他们的土地和其他重要宝藏， 因为随着更多定居者来到，",
+      "这改变了几代人的家庭生活，直到第175个议会才成立Wattangi法庭，调查关于王室违反条约承诺的指控。",
+      "十年后，它的权力得到扩大，以便它能够审议可追溯到1840年的历史索赔。"
+    ]
+  },
+  "Danieltour-snr0": {
+    "seconds": 62.5,
+    "ref": 161,
+    "S": 6,
+    "D": 7,
+    "I": 2,
+    "WER": 9.32,
+    "en": [
+      "Coach leaves authland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads.",
+      "Of february at wei tangi more than forty morey chiefs signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the more e text used a word us.",
+      "Translated as government while also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led.",
+      "That changed the lives of families for generations it was not until nineteen seventy five that parliament established the waytangi tribunal to investigate claims that the crown had broken its promises under the treaty.",
+      "Ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "教练离开授权地 向北向海湾方向走去 想象1840年的旅程会有多不同 当大多数游客从海上抵达时",
+      "英国王位代表签署协议， 虽然英文版说， 酋长放弃主权， 文中用得更多一个词。",
+      "身为政府， 也承诺酋长继续掌权， 管理他们的土地和其他重要宝藏， 因为随着更多定居者来到，",
+      "这改变了几代人的家庭生活，直到第175个议会才成立Wattangi法庭，调查关于王室违反条约承诺的指控。",
+      "十年后，它的权力得到扩大，以便它能够审议可追溯到1840年的历史索赔。"
+    ]
+  },
+  "Karentour-clean": {
+    "seconds": 59.9,
+    "ref": 161,
+    "S": 6,
+    "D": 7,
+    "I": 0,
+    "WER": 8.07,
+    "en": [
+      "Coach leaves Auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february but.",
+      "More than forty malory chiefs signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the maleri text used a word usually translated as government.",
+      "Also promising the chief's continued authority over their lands and other treasures that difference mattered because as more settlers arrived disputes over land and political control led towards that change the lives of families for.",
+      "It was not until nineteen seventy five that parliament.",
+      "The watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "教练离开奥克兰，往北向海边的海湾走 想象1840年的旅程会有多不同 当大多数游客从海上抵达时",
+      "超过四十位酋长与英国王室代表签署协议，",
+      "还承诺酋长继续有权管理他们的土地和其他重要财富，因为随着更多的定居者来到土地争端，政治控制导致家庭的生活发生变化。",
+      "直到十九十五年才有议会",
+      "瓦坦吉法庭负责调查关于王室在十年后违反条约承诺的主张，其权力得到扩大，以便它能够审议可追溯到1840年的历史主张。"
+    ]
+  },
+  "Karentour-snr10": {
+    "seconds": 59.9,
+    "ref": 161,
+    "S": 7,
+    "D": 7,
+    "I": 0,
+    "WER": 8.7,
+    "en": [
+      "Coach leaves Auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february the.",
+      "More than forty malory chiefs signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the maleri text used a word usually translated as government.",
+      "Also promising the chiefs continued authority over their lands and other treasures that difference mattered because as more seglars arrived disputes over land and political control led towards that change the lives of families for.",
+      "It was not until nineteen seventy five that parliament.",
+      "The watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that it could consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "教练离开奥克兰，往北向海边的海湾走 想象1840年的旅程会有多不同 当大多数游客从海上抵达时",
+      "超过四十位酋长与英国王室代表签署协议，",
+      "酋长们还承诺继续对其土地和其他财富拥有权力，这些权力是十分重要的，因为随着更多的人来到土地争端的边缘，政治控制导致家庭的生活发生变化。",
+      "直到十九十五年才有议会",
+      "瓦坦吉法庭负责调查关于王室在十年后违反条约承诺的主张，其权力得到扩大，以便它能够审议可追溯到1840年的历史主张。"
+    ]
+  },
+  "Karentour-snr0": {
+    "seconds": 59.9,
+    "ref": 161,
+    "S": 7,
+    "D": 8,
+    "I": 1,
+    "WER": 9.94,
+    "en": [
+      "Coach leaves Auckland and heads north towards the bay of islands imagine how different this journey would have been in eighteen forty when most visitors arrived by sea and there were very few roads on the sixth of february the.",
+      "More than forty maleri chiefs signed an agreement with representatives of the british crown although the English version said that the chiefs gave up sovereignty the malry text used a word usually translated as government.",
+      "Also promising the chiefs continued authority over their lands and other treasures that difference mattered because as more seglars arrived disputes over land and political control led towards that change the lives of families for.",
+      "It was not until nineteen seventy five that parliament had established the watangi tribunal to investigate claims that the crown had broken its promises under the treaty ten years later its powers were extended so that.",
+      "Consider historical claims dating back to eighteen forty."
+    ],
+    "zh": [
+      "教练离开奥克兰，往北向海边的海湾走 想象1840年的旅程会有多不同 当大多数游客从海上抵达时",
+      "超过40位男性酋长与英国王室代表签署协议，",
+      "酋长们还承诺继续对其土地和其他财富拥有权力，这些权力是十分重要的，因为随着更多的人来到土地争端的边缘，政治控制导致家庭的生活发生变化。",
+      "直到十九十五年，议会才成立瓦坦吉法庭，调查关于王室在十年后违反条约承诺的指控，其权力才得到扩大。",
+      "考虑可追溯到1840年的历史索赔。"
+    ]
+  }
+}
