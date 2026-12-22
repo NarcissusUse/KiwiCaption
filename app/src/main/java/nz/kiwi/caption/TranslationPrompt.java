@@ -12,18 +12,92 @@ final class TranslationPrompt {
     private static final String PRICE_RULE = "金额请照抄数字与货币符号，勿推断币种。";
 
     private static final Pattern TURN = Pattern.compile("(?i)\\b(?:turn|bear|take a|hang a) (?:left|right)\\b");
-    private static final Pattern LANDMARK = Pattern.compile("(?i)\\b(?:bridge|intersection|junction|corner|roundabout|crossroads|lights|station|stop|entrance|exit)\\b");
+    private static final Map<String, String> PLACES = Map.ofEntries(
+            Map.entry("bridge", "桥"), Map.entry("intersection", "路口"), Map.entry("junction", "路口"),
+            Map.entry("corner", "拐角"), Map.entry("roundabout", "环岛"), Map.entry("crossroads", "十字路口"),
+            Map.entry("traffic lights", "红绿灯"), Map.entry("station", "车站"), Map.entry("bus stop", "公交站"),
+            Map.entry("entrance", "入口"), Map.entry("exit", "出口"), Map.entry("tunnel", "隧道"));
+    private static final Pattern LANDMARK = Pattern.compile("(?i)\\b(?:" + String.join("|", PLACES.keySet()) + ")\\b");
+    private static final Pattern RELATIVE = Pattern.compile(
+            "(?i)^\\s+(?:just |right )?(before|after) it(?=$|[.,;!?]|\\s+(?:and|then|but)\\b)");
+    private static final Pattern DRIVE_AROUND = Pattern.compile("(?i)\\bdrive a?round\\b");
+    private static final Pattern DETOUR = Pattern.compile("(?i)\\b(?:instead|cancelled|canceled|blocked|closed|detour)\\b");
+    private static final Pattern QUARTER = Pattern.compile("(?i)\\bquarter (?:to|past) (?:\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\\b");
     private static final Pattern TICKET = Pattern.compile("(?i)\\b(?:tickets?|fares?|passes|pass|booking)\\b");
     private static final Pattern CROSSING = Pattern.compile("(?i)\\b(?:return|outward|inbound|outbound) crossings?\\b");
 
+    private static final List<String> HOURS = Arrays.asList(
+            "_ one two three four five six seven eight nine ten eleven twelve".split(" "));
+    private static final Pattern CLOCK = Pattern.compile(
+            "(?i)(?<![\\d:.$])\\b(five|ten|fifteen|twenty[ -]five|twenty|5|10|15|20|25)"
+            + "( minutes?)? (past|to) (1[0-2]|[1-9]|" + String.join("|", HOURS.subList(1,13)) + ")"
+            + "(?=$|[.,;!?]| (?:a\\.m|p\\.m|am|pm|and|not|today|tomorrow|this|in the)\\b)");
+    private static final Pattern NEGATED = Pattern.compile("(?i)\\bnot\\s+$");
+
+    /** Convert unambiguous clock expressions only on the translation side.
+     * "10 to 11" by itself is often a range. A contrasting "not" can refer to a
+     * time in the preceding caption if recognition split the speaker's correction. */
+    static String clock(String en, String previous) {
+        Matcher m = CLOCK.matcher(en);
+        StringBuffer out = new StringBuffer();
+        boolean time = false;
+        if (previous != null) {
+            Matcher prior = CLOCK.matcher(previous);
+            while (prior.find())
+                if (prior.group(3).equalsIgnoreCase("past") || prior.group(2) != null) time = true;
+        }
+        while (m.find()) {
+            boolean past = m.group(3).equalsIgnoreCase("past");
+            if (!past && m.group(2) == null && !(time && NEGATED.matcher(en.substring(0,m.start())).find()))
+                continue;
+            int minute = switch (m.group(1).toLowerCase(Locale.ROOT)) {
+                case "five", "5" -> 5;
+                case "ten", "10" -> 10;
+                case "fifteen", "15" -> 15;
+                case "twenty", "20" -> 20;
+                default -> 25;
+            };
+            String hourText = m.group(4).toLowerCase(Locale.ROOT);
+            int hour = Character.isDigit(hourText.charAt(0)) ? Integer.parseInt(hourText) : HOURS.indexOf(hourText);
+            if (!past) {
+                hour = hour == 1 ? 12 : hour - 1;
+                minute = 60 - minute;
+            }
+            m.appendReplacement(out, String.format(Locale.ROOT, "%d:%02d", hour, minute));
+            time = true;
+        }
+        return m.appendTail(out).toString();
+    }
+
+    // Prefer an explicit landmark in the current clause. Do not resolve an ambiguous "it".
+    private static String direction(String en, String previous) {
+        Matcher turn = TURN.matcher(en);
+        if (!turn.find()) return "";
+        Matcher landmark = LANDMARK.matcher(en.substring(0, turn.start()));
+        if (!landmark.find()) {
+            if (previous == null) return "";
+            landmark = LANDMARK.matcher(previous);
+            if (!landmark.find()) return "";
+        }
+        String place = PLACES.get(landmark.group().toLowerCase(Locale.ROOT));
+        Matcher relation = RELATIVE.matcher(en.substring(turn.end()));
+        if (landmark.find() || !relation.find()) return "";
+        String location = relation.group(1).equalsIgnoreCase("before") ? "在" + place + "前" : "过了" + place + "后";
+        return "这是问路指引。" + relation.group().trim() + " 指" + location + "，保留否定。";
+    }
+
     // Spatial and ticketing senses can be lost when the previous sentence changes subject.
     private static String context(String en, String previous) {
-        if (TURN.matcher(en).find() && (LANDMARK.matcher(en).find()
-                || (previous != null && LANDMARK.matcher(previous).find())))
-            return "这是问路指引。before 和 after 表示到达路标之前或之后，it 指前面提到的地点。";
+        String hint = direction(en, previous);
+        Matcher drive = DRIVE_AROUND.matcher(en);
+        if (drive.find() && (DETOUR.matcher(en).find()
+                || previous != null && DETOUR.matcher(previous).find()))
+            hint += "这是改道通知，" + drive.group() + " 指开车绕行。";
+        if (QUARTER.matcher(en).find())
+            hint += "时间需保留否定，quarter to 指差一刻，quarter past 指过一刻。";
         if (TICKET.matcher(en).find() && CROSSING.matcher(en).find())
-            return "这是客票说明。crossing 表示行程，未说明时不要推测具体交通方式。";
-        return "";
+            hint += "这是客票说明。crossing 表示行程，未说明时不要推测具体交通方式。";
+        return hint;
     }
 
     static String preview(String en) {

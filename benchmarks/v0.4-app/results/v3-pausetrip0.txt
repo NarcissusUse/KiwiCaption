@@ -1,0 +1,16 @@
+INSTRUMENTATION_RESULT: audioMillis=10680
+INSTRUMENTATION_RESULT: feedMillis=1063
+INSTRUMENTATION_RESULT: firstChineseMillis=2395
+INSTRUMENTATION_RESULT: firstCommitMillis=1533
+INSTRUMENTATION_RESULT: firstDraft=Before we get
+INSTRUMENTATION_RESULT: firstEnglishMillis=81
+INSTRUMENTATION_RESULT: firstPreview=
+INSTRUMENTATION_RESULT: firstPreviewMillis=-1
+INSTRUMENTATION_RESULT: incomplete=false
+INSTRUMENTATION_RESULT: lines=1
+INSTRUMENTATION_RESULT: loadMillis=4680
+INSTRUMENTATION_RESULT: model=v3
+INSTRUMENTATION_RESULT: tailMillis=2024
+INSTRUMENTATION_RESULT: transcript=Before we get off the bus, there's been a change to this afternoon's timetable. | 在我们下车之前，今天下午的班次有所调整。
+
+INSTRUMENTATION_CODE: -1

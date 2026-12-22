@@ -27,6 +27,7 @@ public final class MainActivity extends Activity {
     private ModelStore store;
     private SpeechEngine speech;
     private Refiner refiner;
+    private java.io.File refinerDir;
     private Pipeline pipeline;
     private LlmTranslator translator;
     private DraftPreview preview;
@@ -61,8 +62,9 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
-        store=new ModelStore(getApplicationContext());
-        ui=new CaptionUi(this,this::toggle,()->history.show());
+        store=ModelStore.preferred(this);
+        ui=new CaptionUi(this,this::toggle,()->history.show(),this::chooseModel);
+        ui.model(store.version());
         history=new History(this,(en,callback)->translate(en,null,zh->{},callback),this::refreshLine);
         history.setOnCurrentDeleted(ui::clear);
         ui.setOnLineClick(history::edit);
@@ -72,6 +74,32 @@ public final class MainActivity extends Activity {
 
     // ---- models ----------------------------------------------------------------------------
 
+    private void chooseModel(){
+        if(listening || stopping || downloading || loading || permissionStart){
+            android.widget.Toast.makeText(this,"请先停止聆听或等待当前操作完成",android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ModelStore other=new ModelStore(this,!store.v3);
+        String action=other.allReady()?"切换到 ":"下载并切换到 ";
+        String size=other.allReady()?"（已下载）":"（"+gb(other.missingBytes())+"）";
+        new AlertDialog.Builder(this).setTitle("英语复核模型 · Parakeet "+store.version())
+            .setMessage("v2 专用于英语，v3 支持多种欧洲语言。两者都使用新西兰地名词表。字幕仍为英语和简体中文。\n\n切换会保留已下载的模型，实时识别和翻译模型共用。")
+            .setNegativeButton("取消",null)
+            .setPositiveButton(action+other.version()+size,(d,w)->{
+                if(other.allReady())activate(other);
+                else confirmDownload(other);
+            }).show();
+    }
+
+    private void activate(ModelStore next){
+        if(next!=store){
+            ready=false;
+            store=next;
+            ui.model(store.version());
+        }
+        prepare();
+    }
+
     private void prepare(){
         if(ready||loading||downloading)return;
         if(!store.allReady()){offerDownload(null);return;}
@@ -80,12 +108,20 @@ public final class MainActivity extends Activity {
         capture.execute(()->{
             try {
                 if(speech==null)speech=new SpeechEngine(store.file("stream"));
-                if(refiner==null)refiner=new Refiner(store.file("parakeet"),2);
+                if(refiner!=null && !refinerDir.equals(store.refinerDir())){
+                    if(pipeline!=null){pipeline.close();pipeline=null;}
+                    refiner.close();refiner=null;
+                }
+                if(refiner==null){
+                    refinerDir=store.refinerDir();
+                    refiner=new Refiner(refinerDir,2);
+                }
                 if(pipeline==null)pipeline=new Pipeline(refiner,new VoiceGate(getAssets()),
                         en->post(()->commit(en)),()->post(()->draft(partial)));
                 if(translator==null)translator=new LlmTranslator(store.file(ModelStore.MT_FILE),4);
                 post(()->{
-                    preview=new DraftPreview(main,translations,translator,ui::draft);
+                    if(preview==null)preview=new DraftPreview(main,translations,translator,ui::draft);
+                    store.remember(this);
                     loading=false;ready=true;ui.status("离线就绪",false,true);
                 });
             } catch(Exception | LinkageError e){
@@ -98,18 +134,19 @@ public final class MainActivity extends Activity {
         long missing=store.missingBytes();
         String size=gb(missing);
         ui.setup(problem!=null?problem:"需要下载模型","下载模型（"+size+"）","down","首次使用需下载模型",
-                "共约 "+gb(ModelStore.totalBytes())+"，建议连接 Wi-Fi，可随时暂停和续传。\n下载完成后，识别和翻译全程在手机上离线运行，不上传录音和文字。",true);
+                "共约 "+gb(store.totalBytes())+"，建议连接 Wi-Fi，可随时暂停和续传。\n下载完成后，识别和翻译全程在手机上离线运行，不上传录音和文字。",true);
     }
-    private void confirmDownload(){
+    private void confirmDownload(ModelStore target){
         ConnectivityManager cm=getSystemService(ConnectivityManager.class);
         boolean metered=cm!=null && cm.isActiveNetworkMetered();
         new AlertDialog.Builder(this).setTitle("下载离线模型")
-            .setMessage("需要下载约 "+gb(store.missingBytes())+"：\n· 英语实时识别 137 MB\n· 英语高精度复核 660 MB\n· 英译中翻译 1.35 GB\n\n"
+            .setMessage("需要下载约 "+gb(target.missingBytes())+"，跳过已就绪的文件。\n\n"
+                +"完整配置包含实时识别 137 MB、Parakeet "+target.version()+(target.v3?" 672 MB":" 661 MB")+" 和英译中翻译 1.35 GB。\n\n"
                 +(metered?"当前是计费网络（如移动数据），建议改用 Wi-Fi。\n\n":"")
                 +"文件来自 Hugging Face（失败时改用镜像），每个文件都会核对 SHA-256。")
-            .setNegativeButton("取消",null).setPositiveButton(metered?"仍然下载":"开始下载",(d,w)->startDownload()).show();
+            .setNegativeButton("取消",null).setPositiveButton(metered?"仍然下载":"开始下载",(d,w)->startDownload(target)).show();
     }
-    private void startDownload(){
+    private void startDownload(ModelStore target){
         if(downloading)return;
         downloading=true;cancelDownload=false;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -118,7 +155,7 @@ public final class MainActivity extends Activity {
             String problem=null;
             try{
                 long[] shown={-1};
-                store.download((done,total,file)->{
+                target.download((done,total,file)->{
                     int pct=(int)(done*100/Math.max(1,total));
                     if(pct==shown[0])return;
                     shown[0]=pct;
@@ -135,7 +172,9 @@ public final class MainActivity extends Activity {
             post(()->{
                 downloading=false;
                 getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                if(result==null && store.allReady())prepare(); else offerDownload(result);
+                if(result==null && target.allReady())activate(target);
+                else if(ready)ui.status(result+"，继续使用 "+store.version(),false,true);
+                else offerDownload(result);
             });
         });
     }
@@ -148,7 +187,7 @@ public final class MainActivity extends Activity {
     private void post(Runnable action){main.post(()->{if(!destroyed)action.run();});}
     private void toggle(){
         if(downloading){cancelDownload=true;ui.setup("正在暂停…","暂停中","stop","正在下载模型","",false);return;}
-        if(!ready){ if(store.allReady())prepare(); else confirmDownload(); return; }
+        if(!ready){ if(store.allReady())prepare(); else confirmDownload(store); return; }
         if(listening){stopListening();return;}
         if(stopping || !front)return;
         if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
@@ -170,7 +209,7 @@ public final class MainActivity extends Activity {
         }
     }
     private void begin(){
-        if(listening||stopping||!front)return;
+        if(listening||stopping||!front||!ready||downloading)return;
         count=0;partial="";lastEnglish=null;
         preview.start();pipeline.reset();history.begin();ui.clear();
         listening=true;start=SystemClock.elapsedRealtime();nextThermalCheck=0;warm=false;
@@ -269,7 +308,9 @@ public final class MainActivity extends Activity {
         ui.update(index,history.english(index),history.chinese(index));
     }
     private void translate(String en,String previous,Consumer<String> partialZh,Consumer<String> callback){
-        translations.execute(()->{
+        // A history edit may arrive while models are still loading. Let History offer a retry.
+        if(preview==null || destroyed){callback.accept("");return;}
+        preview.submitTranslation(()->{
             if(destroyed)return;
             try{
                 long[] last={0};

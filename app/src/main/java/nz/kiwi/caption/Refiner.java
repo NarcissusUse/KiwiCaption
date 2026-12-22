@@ -6,7 +6,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Second pass: Parakeet-TDT-0.6B-v2 re-recognizes a whole stretch of audio with punctuation,
+ * Second pass: Parakeet-TDT-0.6B v2/v3 re-recognizes a whole stretch of audio with punctuation,
  * casing and digits, biased towards New Zealand names. Returns tokens with start times so the
  * caller can keep an unfinished sentence and decode it again with the next stretch.
  */

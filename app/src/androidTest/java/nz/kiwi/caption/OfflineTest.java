@@ -97,6 +97,14 @@ public class OfflineTest extends Instrumentation {
             Context c = getTargetContext();
             ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
             if (cm.getActiveNetwork() != null) throw new AssertionError("Turn off Wi-Fi and data first");
+            String requested = args.getString("model");
+            if (requested != null) {
+                if (!requested.equals("v2") && !requested.equals("v3"))
+                    throw new AssertionError("Expected model=v2 or v3");
+                ModelStore model = new ModelStore(c, requested.equals("v3"));
+                if (!model.allReady()) throw new AssertionError("Prepare " + requested + " offline first");
+                model.remember(c);
+            }
             long loadStart = SystemClock.elapsedRealtime();
             MainActivity activity = (MainActivity) startActivitySync(
                     new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -107,6 +115,9 @@ public class OfflineTest extends Instrumentation {
                 waitForIdleSync();
             }
             report.putLong("loadMillis", SystemClock.elapsedRealtime() - loadStart);
+            String loaded = ((ModelStore) field(activity, "store")).version();
+            report.putString("model", loaded);
+            if (requested != null && !requested.equals(loaded)) throw new AssertionError("Wrong model");
             History history = (History) field(activity, "history");
             Pipeline pipeline = (Pipeline) field(activity, "pipeline");
             Timings timings = new Timings(activity);

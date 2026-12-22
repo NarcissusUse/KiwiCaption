@@ -21,7 +21,7 @@ public class TranslateCheck {
         while ((line = in.readLine()) != null) {
             if (line.isBlank()) { previous = null; System.out.println(); continue; }
             String original = DesktopBridge.display(line.trim());
-            String en = DesktopBridge.normalize(original);
+            String en = DesktopBridge.normalize(original, previous);
             long t = System.nanoTime();
             List<String[]> refs = new ArrayList<>(DesktopBridge.glossary(en));
             String zh = DesktopBridge.restore(en, complete(http, server, DesktopBridge.prompt(en, previous, refs)));

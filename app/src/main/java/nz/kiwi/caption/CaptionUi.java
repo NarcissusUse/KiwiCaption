@@ -37,7 +37,7 @@ public final class CaptionUi {
     private final ListView captions;
     private final ArrayList<Line> lines = new ArrayList<>();
     private final Transcript adapter = new Transcript();
-    private final TextView heading, hint, state, clock, actionText;
+    private final TextView heading, hint, state, clock, actionText, modelLabel;
     private final LinearLayout action, latest;
     private final Symbol actionIcon;
     private final View dot;
@@ -48,7 +48,7 @@ public final class CaptionUi {
     private boolean listening;
     private final Runnable scrollToLast = () -> showLast();
 
-    public CaptionUi(Activity activity, Runnable onToggle, Runnable onHistory) {
+    public CaptionUi(Activity activity, Runnable onToggle, Runnable onHistory, Runnable onModel) {
         context = activity;
         page = new FrameLayout(activity);
         page.setBackgroundColor(PAPER);
@@ -93,17 +93,22 @@ public final class CaptionUi {
         body.addView(header, FILL, WRAP);
 
         LinearLayout languages = row();
-        languages.setPadding(dp(22), dp(8), dp(22), dp(15));
+        languages.setPadding(dp(22), 0, dp(14), dp(6));
         languages.addView(text("英语", 14, SUB, false));
         Symbol arrow = new Symbol("arrow", SUB);
         LinearLayout.LayoutParams arrowSize = new LinearLayout.LayoutParams(dp(20), dp(20));
         arrowSize.setMargins(dp(8), 0, dp(8), 0);
         languages.addView(arrow, arrowSize);
         languages.addView(text("简体中文", 14, SUB, false), new LinearLayout.LayoutParams(0, WRAP, 1));
-        languages.addView(new Symbol("shield", GREEN), dp(17), dp(17));
-        TextView local = text("本机离线", 13, GREEN, false);
-        local.setPadding(dp(4), 0, 0, 0);
-        languages.addView(local);
+        LinearLayout model = row();
+        model.setMinimumHeight(dp(48));
+        model.setPadding(dp(8), 0, dp(8), 0);
+        model.addView(new Symbol("shield", GREEN), dp(17), dp(17));
+        modelLabel = text("", 13, GREEN, false);
+        modelLabel.setPadding(dp(4), 0, 0, 0);
+        model.addView(modelLabel);
+        button(model, "切换离线识别模型", PAPER, onModel);
+        languages.addView(model);
         body.addView(languages, FILL, WRAP);
         divider(body);
 
@@ -250,6 +255,11 @@ public final class CaptionUi {
         action.setContentDescription(button);
         heading.setText(title);
         hint.setText(detail);
+    }
+
+    void model(String version) {
+        modelLabel.setText("离线模型 · " + version + " ▾");
+        ((View) modelLabel.getParent()).setContentDescription("切换离线模型，当前 Parakeet " + version);
     }
 
     public void timer(String elapsed) { clock.setText(elapsed); }

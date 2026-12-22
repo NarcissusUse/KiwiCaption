@@ -21,6 +21,8 @@ final class DraftPreview {
     private final Runnable request = this::launch;
     private volatile long revision;
     private boolean enabled = true, busy, suspended;
+    // Includes history edits. These can outlive a listening session, so clear/start must not reset it.
+    private int pendingTranslations;
     private String english = "", chinese = "", requested = "";
     private long nextTime;
 
@@ -33,6 +35,29 @@ final class DraftPreview {
     }
 
     void start() { clear(); enabled = true; suspended = false; }
+
+    /** Called on the UI thread for both final captions and manual retranslations. */
+    void submitTranslation(Runnable translate) {
+        pendingTranslations++;
+        main.removeCallbacks(request);
+        if (busy) {
+            // A manual edit can preempt a preview without committing the live English.
+            String current = english;
+            clear();
+            show(current);
+        }
+        worker.execute(() -> {
+            try {
+                translate.run();
+            } finally {
+                main.post(() -> {
+                    // While blocked, show() only updates the current English. Translate that
+                    // latest version even if the speaker has paused and no update follows.
+                    if (--pendingTranslations == 0) schedule();
+                });
+            }
+        });
+    }
 
     // Thermal throttling affects only speculative translation, never English or final text.
     void suspend(boolean value) {
@@ -64,7 +89,7 @@ final class DraftPreview {
     }
 
     private void schedule() {
-        if (!enabled || suspended || busy || english.equals(requested)) return;
+        if (!enabled || suspended || busy || pendingTranslations != 0 || english.equals(requested)) return;
         main.removeCallbacks(request);
         // Wait for a short phrase. Don't invoke the model for every extra word.
         int added = english.substring(requested.length()).trim().split("\\s+").length;
@@ -73,7 +98,7 @@ final class DraftPreview {
     }
 
     private void launch() {
-        if (!enabled || suspended || busy || english.isEmpty()) return;
+        if (!enabled || suspended || busy || pendingTranslations != 0 || english.isEmpty()) return;
         busy = true;
         requested = english;
         nextTime = SystemClock.uptimeMillis() + INTERVAL_MS;

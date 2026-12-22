@@ -1,0 +1,25 @@
+INSTRUMENTATION_RESULT: audioMillis=48030
+INSTRUMENTATION_RESULT: feedMillis=48034
+INSTRUMENTATION_RESULT: firstChineseMillis=9554
+INSTRUMENTATION_RESULT: firstCommitMillis=9138
+INSTRUMENTATION_RESULT: firstDraft=Before we get
+INSTRUMENTATION_RESULT: firstEnglishMillis=1273
+INSTRUMENTATION_RESULT: firstPreview=在我们
+INSTRUMENTATION_RESULT: firstPreviewMillis=2282
+INSTRUMENTATION_RESULT: incomplete=false
+INSTRUMENTATION_RESULT: lines=10
+INSTRUMENTATION_RESULT: loadMillis=5316
+INSTRUMENTATION_RESULT: model=v3
+INSTRUMENTATION_RESULT: tailMillis=3456
+INSTRUMENTATION_RESULT: transcript=Before we get off the bus, there's been a change to this afternoon's timetable. | 在我们下车之前，今天下午的班次有所调整。
+The ferry to Russell was due to leave at half past three. | 前往罗素渡轮的班次原定于三点半出发。
+but because of the wind, the last sailing has been brought forward by fifteen minutes. | 但由于风的影响，最后一次航行已提前了十五分钟。
+Please be back at the bus by a quarter to three, not a quarter past three. | 请在三点差一刻回到巴士处，不要到三点过一刻。
+We'll meet outside the library on the corner of York Street, across the road from the pharmacy. | 我们在图书馆外的约克街拐角处会面，就在药店对面的马路对面。
+If you're walking back from the waterfront, don't cross the bridge. | 如果你是从滨水区步行回来的，不要过桥。
+Turn left just before it and follow the blue signs. | 在桥前左转，然后跟随蓝色标识。
+your ticket covers the return crossing, but it doesn't include lunch, children under 5 travel free, and everyone else pays $12.50. | 您的票包含往返行程，但不包括午餐，5岁以下儿童免费，其余人均支付$12.50。
+If the ferry is cancelled, we'll drive round the bay instead. | 如果渡轮取消，我们将开车绕行海湾。
+Please keep your tickets until we get back to the hotel. | 请把您的票保留好，直到我们回到酒店。
+
+INSTRUMENTATION_CODE: -1

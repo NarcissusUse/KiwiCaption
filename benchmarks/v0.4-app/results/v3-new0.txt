@@ -1,0 +1,24 @@
+INSTRUMENTATION_RESULT: audioMillis=43248
+INSTRUMENTATION_RESULT: feedMillis=43248
+INSTRUMENTATION_RESULT: firstChineseMillis=10086
+INSTRUMENTATION_RESULT: firstCommitMillis=9403
+INSTRUMENTATION_RESULT: firstDraft=As
+INSTRUMENTATION_RESULT: firstEnglishMillis=713
+INSTRUMENTATION_RESULT: firstPreview=当我们
+INSTRUMENTATION_RESULT: firstPreviewMillis=2203
+INSTRUMENTATION_RESULT: incomplete=false
+INSTRUMENTATION_RESULT: lines=9
+INSTRUMENTATION_RESULT: loadMillis=5261
+INSTRUMENTATION_RESULT: model=v3
+INSTRUMENTATION_RESULT: tailMillis=4570
+INSTRUMENTATION_RESULT: transcript=As we leave Christchurch and follow the coast towards Cura, look out to your right, where the railway runs between the mountains and the sea. | 当我们离开基督城，沿着海岸向库拉方向前行时，向右看，那里有铁路在群山与大海之间运行。
+Just after midnight on 14 November 2016, | 2016年11月14日午夜刚过，
+a powerful earthquake lifted parts of this coastline and buried sections of the road beneath huge landslides. | 一次强烈地震掀起了该海岸线的部分区域，并将道路的部分路段掩埋在巨大的山体滑坡之下。
+Although the highway reopened the following year, repairs continued for much longer. | 尽管次年公路重新开放，但修复工作持续了更长时间。
+We've just heard that our whale watching trip has been delayed. | 我们刚刚听说我们的观鲸之旅已经延期了。
+So please meet beside the information center at 10 past eleven. | 所以请在11:10在信息中心旁边集合。
+Not 10 to 11. | 不是10:50。
+If the wind gets any stronger, the boat won't leave the harbor and you'll receive a full refund. | 如果风力再强一点，船就不会离开港口，你将会获得全额退款。
+Keep your blue voucher until we get back to Christchurch, even if you've already shown it to the driver. | 把你的蓝色凭证保留到我们回到基督城为止，即使你已经把它给司机看了。
+
+INSTRUMENTATION_CODE: -1

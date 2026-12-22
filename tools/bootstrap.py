@@ -10,7 +10,7 @@ NDK 29.0.14206865 and CMake 4.1.2 from the SDK manager):
     ./gradlew :app:assembleDebug
 
 Adjust JAVA_HOME and ANDROID_HOME on non-macOS systems. The APK includes a 1.25 MB speech
-detector. The app downloads about 2.15 GB of ASR and translation models on first launch.
+detector. The app downloads about 2.16 GB of ASR and translation models on first launch.
 """
 import argparse
 from pathlib import Path

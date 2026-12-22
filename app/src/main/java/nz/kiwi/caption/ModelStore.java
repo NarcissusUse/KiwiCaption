@@ -7,6 +7,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -23,19 +24,28 @@ final class ModelStore {
     private static final String STREAM_REV = "df8ed95e44a70924450381e610770f9d656d1e15";
     private static final String PARAKEET_REPO = "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8";
     private static final String PARAKEET_REV = "84b478d541cdbf0c296a7ab5f1e20a6f8f998114";
+    private static final String V3_REPO = "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8";
+    private static final String V3_REV = "47ae16ffe8296c615b38407145d645adf5f9e8c0";
     private static final String MT_REPO = "tencent/Hy-MT3-1.8B-GGUF";
     private static final String MT_REV = "02969629feae5b30a9c084179517a5de188f8862";
     static final String MT_FILE = "mt/Hy-MT3-1.8B-Q4_K_M.gguf";
 
-    static final List<Item> ITEMS = List.of(
+    private static final List<Item> V2 = List.of(
+            hf("parakeet/encoder.int8.onnx", 652_282_309L, "92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b", PARAKEET_REPO, PARAKEET_REV, "encoder.int8.onnx"),
+            hf("parakeet/decoder.int8.onnx", 7_257_753L, "4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41", PARAKEET_REPO, PARAKEET_REV, "decoder.int8.onnx"),
+            hf("parakeet/joiner.int8.onnx", 1_739_080L, "77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428", PARAKEET_REPO, PARAKEET_REV, "joiner.int8.onnx"),
+            hf("parakeet/tokens.txt", 9_384L, "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d", PARAKEET_REPO, PARAKEET_REV, "tokens.txt"));
+    private static final List<Item> V3 = List.of(
+            hf("parakeet-v3/encoder.int8.onnx", 653_312_901L, "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8", V3_REPO, V3_REV, "encoder.int8.onnx"),
+            hf("parakeet-v3/decoder.int8.onnx", 11_845_274L, "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5", V3_REPO, V3_REV, "decoder.int8.onnx"),
+            hf("parakeet-v3/joiner.int8.onnx", 6_355_277L, "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98", V3_REPO, V3_REV, "joiner.int8.onnx"),
+            hf("parakeet-v3/tokens.txt", 93_939L, "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d", V3_REPO, V3_REV, "tokens.txt"));
+
+    private static final List<Item> SHARED = List.of(
             hf("stream/encoder.int8.onnx", 131_507_603L, "100c5616929a131b5b3c8c8ab0d83aaba2cdcae163acd8d190b4e5ffa5f7d051", STREAM_REPO, STREAM_REV, "encoder.int8.onnx"),
             hf("stream/decoder.int8.onnx", 3_955_864L, "4f04431988472f8c7b815f942aa6901976929c9e22353029681fcdb262da0164", STREAM_REPO, STREAM_REV, "decoder.int8.onnx"),
             hf("stream/joiner.int8.onnx", 1_408_182L, "d2d8e7290a6a8245a83ed211aa0dd8cdf8effb8a7c64fe392399561111b52f30", STREAM_REPO, STREAM_REV, "joiner.int8.onnx"),
             hf("stream/tokens.txt", 11_896L, "618dc110fc2213886b52e063ff42329bbdf37a266ca7705184090fa5f39f3131", STREAM_REPO, STREAM_REV, "tokens.txt"),
-            hf("parakeet/encoder.int8.onnx", 652_282_309L, "92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b", PARAKEET_REPO, PARAKEET_REV, "encoder.int8.onnx"),
-            hf("parakeet/decoder.int8.onnx", 7_257_753L, "4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41", PARAKEET_REPO, PARAKEET_REV, "decoder.int8.onnx"),
-            hf("parakeet/joiner.int8.onnx", 1_739_080L, "77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428", PARAKEET_REPO, PARAKEET_REV, "joiner.int8.onnx"),
-            hf("parakeet/tokens.txt", 9_384L, "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d", PARAKEET_REPO, PARAKEET_REV, "tokens.txt"),
             new Item(MT_FILE, 1_348_432_160L, "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942", List.of(
                     "https://huggingface.co/" + MT_REPO + "/resolve/" + MT_REV + "/Hy-MT3-1.8B-Q4_K_M.gguf",
                     "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B-GGUF/resolve/master/Hy-MT3-1.8B-Q4_K_M.gguf",
@@ -47,18 +57,37 @@ final class ModelStore {
                 "https://hf-mirror.com/" + repo + "/resolve/" + rev + "/" + name));
     }
 
-    static long totalBytes() {
+    long totalBytes() {
         long sum = 0;
-        for (Item item : ITEMS) sum += item.size();
+        for (Item item : items) sum += item.size();
         return sum;
     }
 
     final File root;
 
-    ModelStore(Context context) {
+    final boolean v3;
+    private final List<Item> items = new ArrayList<>(SHARED);
+
+    static ModelStore preferred(Context context) {
+        ModelStore legacy = new ModelStore(context, false);
+        boolean useV3 = context.getSharedPreferences("models", Context.MODE_PRIVATE)
+                .getBoolean("v3", !legacy.allReady());
+        return useV3 ? new ModelStore(context, true) : legacy;
+    }
+
+    ModelStore(Context context, boolean v3) {
+        this.v3 = v3;
+        items.addAll(v3 ? V3 : V2);
         File external = context.getExternalFilesDir("models");
         root = external != null ? external : new File(context.getFilesDir(), "models");
     }
+
+    void remember(Context context) {
+        context.getSharedPreferences("models", Context.MODE_PRIVATE).edit().putBoolean("v3", v3).apply();
+    }
+
+    String version() { return v3 ? "v3" : "v2"; }
+    File refinerDir() { return file(v3 ? "parakeet-v3" : "parakeet"); }
 
     File file(String path) { return new File(root, path); }
 
@@ -75,13 +104,13 @@ final class ModelStore {
     }
 
     boolean allReady() {
-        for (Item item : ITEMS) if (!ready(item)) return false;
+        for (Item item : items) if (!ready(item)) return false;
         return true;
     }
 
     long missingBytes() {
         long sum = 0;
-        for (Item item : ITEMS) if (!ready(item)) sum += item.size() - partial(item);
+        for (Item item : items) if (!ready(item)) sum += item.size() - partial(item);
         return sum;
     }
 
@@ -94,8 +123,8 @@ final class ModelStore {
     void download(Progress progress, BooleanSupplier cancel) throws IOException, InterruptedException {
         long total = totalBytes();
         long done = 0;
-        for (Item item : ITEMS) if (ready(item)) done += item.size();
-        for (Item item : ITEMS) {
+        for (Item item : items) if (ready(item)) done += item.size();
+        for (Item item : items) {
             if (ready(item)) continue;
             done = fetch(item, done, total, progress, cancel);
         }
@@ -146,7 +175,7 @@ final class ModelStore {
         c.setConnectTimeout(15_000);
         c.setReadTimeout(30_000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "KiwiCaption/0.3");
+        c.setRequestProperty("User-Agent", "KiwiCaption/0.4");
         if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
         try {
             int code = c.getResponseCode();

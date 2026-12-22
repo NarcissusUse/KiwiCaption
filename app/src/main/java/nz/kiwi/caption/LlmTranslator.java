@@ -36,7 +36,7 @@ final class LlmTranslator implements AutoCloseable {
         if (en.isEmpty() || cancel.getAsBoolean()) return "";
         String phrase = LocalPhrases.find(en);
         if (phrase != null) return phrase;
-        en = Money.normalize(en);
+        en = TranslationPrompt.clock(Money.normalize(en), null);
         return generate(TranslationPrompt.preview(en), en, 48, partial, cancel);
     }
 
@@ -49,7 +49,7 @@ final class LlmTranslator implements AutoCloseable {
         if (en.isEmpty() || cancel.getAsBoolean()) return "";
         String phrase = LocalPhrases.find(en);
         if (phrase != null) return phrase;
-        en = Money.normalize(en);
+        en = TranslationPrompt.clock(Money.normalize(en), previous);
         List<String[]> refs = new ArrayList<>(Glossary.find(en));
         int max = Math.min(512, 48 + en.length() * 2);
         String zh = generate(TranslationPrompt.build(en, previous, refs), en, max, partial, cancel);

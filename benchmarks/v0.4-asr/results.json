@@ -1,0 +1,234 @@
+{
+  "numpy": "2.5.5",
+  "sherpa_onnx": "1.13.8",
+  "inputs": {
+    "history": {
+      "seconds": 59.9045625,
+      "cuts": [
+        0.0,
+        12.24,
+        29.54,
+        42.56,
+        59.9045625
+      ],
+      "sha256_float32": "abb2c7ba57c5ef76606eab4dde399215d22a5714bff76c36cade92a5222c6b2b"
+    },
+    "trip10": {
+      "seconds": 48.030125,
+      "cuts": [
+        0.0,
+        13.1,
+        26.22,
+        40.56,
+        48.030125
+      ],
+      "sha256_float32": "21fd41ef7d4e413134a5b3cd2db533a36b6884d5635fd113f302d3616ad97fb2"
+    },
+    "trip0": {
+      "seconds": 48.030125,
+      "cuts": [
+        0.0,
+        13.1,
+        26.22,
+        40.56,
+        48.030125
+      ],
+      "sha256_float32": "b3724fc6982a905a4d15359e187744e1aaede2b73f4f66596d42038c5be1fce2"
+    },
+    "new10": {
+      "seconds": 43.248375,
+      "cuts": [
+        0.0,
+        12.16,
+        26.48,
+        43.248375
+      ],
+      "sha256_float32": "7cdeee840877e0fdaf8fdecab8b95e5e3a6fc56d24c0458e96e37a10be5cac28"
+    },
+    "new0": {
+      "seconds": 43.248375,
+      "cuts": [
+        0.0,
+        12.16,
+        26.48,
+        43.248375
+      ],
+      "sha256_float32": "475627362c4ddc2917c7465ffa26cf0d251c5067d8d40e32c87db7798bd1aa63"
+    },
+    "noise": {
+      "seconds": 30.0,
+      "cuts": [
+        0.0,
+        12.26,
+        30.0
+      ],
+      "sha256_float32": "795af7ceb9127ca9d46bba37825c012af57bdc217a483c5670e845e4058e7a85"
+    }
+  },
+  "outputs": {
+    "v2": {
+      "history": {
+        "seconds": [
+          5.4356,
+          2.7868,
+          2.7063,
+          2.6857
+        ],
+        "segments": [
+          "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+          "Of February, at Waitangi, more than 40 Maori chiefs signed an agreement with representatives of the British Crown. Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while also promising the chiefs.",
+          "Continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+          "It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty. Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+        ]
+      },
+      "trip10": {
+        "seconds": [
+          3.7442,
+          2.177,
+          2.2156,
+          2.1433
+        ],
+        "segments": [
+          "Before we get off the bus, there's been a change to this afternoon's timetable. The ferry to Russell was due to leave at half past three, but because of the wind, the last sailing has been brought forward by 15 minutes.",
+          "Please be back at the bus by a quarter to three, not a quarter past three. We'll meet outside the library on the corner of York Street, across the road from the pharmacy. If you're walking back from the waterfront,",
+          "Don't cross the bridge, turn left just before it and follow the blue signs. Your ticket covers the return crossing, but it doesn't include lunch, children under 5 travel free, and everyone else pays$12.50.",
+          "If the ferry is cancelled, we'll drive around the bay instead. Please keep your tickets until we get back to the hotel."
+        ]
+      },
+      "trip0": {
+        "seconds": [
+          4.0048,
+          2.1415,
+          2.1573,
+          2.2177
+        ],
+        "segments": [
+          "Before we get off the bus, there's been a change to this afternoon's timetable. The ferry to Russell was due to leave at half past three, but because of the wind, the last sailing has been brought forward by 15 minutes.",
+          "Please be back at the bus by a quarter to three, not a quarter past three. We'll meet outside the library on the corner of York Street, across the road from the pharmacy. If you're walking back from the waterfront,",
+          "Don't cross the bridge, turn left just before it and follow the blue signs. Your ticket covers the return crossing, but it doesn't include lunch, children under 5 travel free, and everyone else pays$12.50.",
+          "If the ferry is cancelled, we'll drive around the bay instead. Please keep your tickets until we get back to the hotel."
+        ]
+      },
+      "new10": {
+        "seconds": [
+          3.5525,
+          1.9456,
+          1.9912,
+          1.9567
+        ],
+        "segments": [
+          "As we leave Christchurch and follow the coast towards Kaikoura, look out to your right, where the railway runs between the mountains and the sea, just after midnight on the 14th of November, 2016.",
+          "A powerful earthquake lifted parts of this coastline and buried sections of the road beneath huge landslides. Although the highway reopened the following year, repairs continued for much longer. We've just heard that our whale-watching trip has been delayed.",
+          "So please meet beside the Information Center at 10 past 11, not 10 to 11. If the wind gets any stronger, the boat won't leave the harbor and you'll receive a full refund. Keep your blue voucher until we get back to Christchurch, even if you've already shown it to the driver."
+        ]
+      },
+      "new0": {
+        "seconds": [
+          2.7925,
+          1.9421,
+          1.9982,
+          2.0303
+        ],
+        "segments": [
+          "As we leave Christchurch and follow the coast towards Kaikura, look out to your right, where the railway runs between the mountains and the sea, just after midnight on the 14th of November, 2016.",
+          "A powerful earthquake lifted parts of this coastline and buried sections of the road beneath huge landslides. Although the highway reopened the following year, repairs continued for much longer. We've just heard that our whale-watching trip has been delayed.",
+          "So please meet beside the Information Center at 10 past 11, not 10 to 11. If the wind gets any stronger, the boat won't leave the harbor and you'll receive a full refund. Keep your blue voucher until we get back to Christchurch, even if you've already shown it to the driver."
+        ]
+      },
+      "noise": {
+        "seconds": [
+          1.6872,
+          1.3933,
+          1.4009,
+          1.4093
+        ],
+        "segments": [
+          "Wait, marae.",
+          ""
+        ]
+      }
+    },
+    "v3": {
+      "history": {
+        "seconds": [
+          3.5885,
+          2.7516,
+          2.5947,
+          2.3023
+        ],
+        "segments": [
+          "As our coach leaves Auckland and heads north towards the Bay of Islands, imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads.",
+          "Of February, at Waitangi, more than 40 Maori chiefs signed an agreement with representatives of the British Crown. Although the English version said that the chiefs gave up sovereignty, the Maori text used a word usually translated as government, while also promising the chiefs",
+          "Continued authority over their lands and other treasures. That difference mattered because, as more settlers arrived, disputes over land and political control led to wars that changed the lives of families for generations.",
+          "It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty. Ten years later, its powers were extended so that it could consider historical claims dating back to 1840."
+        ]
+      },
+      "trip10": {
+        "seconds": [
+          2.4268,
+          1.9099,
+          1.8774,
+          1.9422
+        ],
+        "segments": [
+          "Before we get off the bus, there's been a change to this afternoon's timetable. The ferry to Russell was due to leave at half past three, but because of the wind, the last sailing has been brought forward by fifteen minutes.",
+          "Please be back at the bus by a quarter to three, not a quarter past three. We'll meet outside the library on the corner of York Street, across the road from the pharmacy. If you're walking back from the waterfront.",
+          "Don't cross the bridge, turn left just before it and follow the blue signs. Your ticket covers the return crossing, but it doesn't include lunch, children under 5 travel free, and everyone else pays$12.50.",
+          "If the ferry is cancelled, we'll drive round the bay instead. Please keep your tickets until we get back to the hotel."
+        ]
+      },
+      "trip0": {
+        "seconds": [
+          4.054,
+          1.8422,
+          1.8307,
+          1.8594
+        ],
+        "segments": [
+          "Before we get off the bus, there's been a change to this afternoon's timetable. The ferry to Russell was due to leave at half past three, but because of the wind, the last sailing has been brought forward by fifteen minutes.",
+          "Please be back at the bus by a quarter to three, not a quarter past three. We'll meet outside the library on the corner of York Street, across the road from the pharmacy. If you're walking back from the waterfront.",
+          "Don't cross the bridge, turn left just before it and follow the blue signs. Your ticket covers the return crossing, but it doesn't include lunch, children under 5 travel free, and everyone else pays$12.50.",
+          "If the ferry is cancelled, we'll drive round the bay instead. Please keep your tickets until we get back to the hotel."
+        ]
+      },
+      "new10": {
+        "seconds": [
+          4.2652,
+          1.7414,
+          1.7015,
+          1.7745
+        ],
+        "segments": [
+          "As we leave Christchurch and follow the coast towards Cura, look out to your right, where the railway runs between the mountains and the sea, just after midnight on 14 November, 2016.",
+          "A powerful earthquake lifted parts of this coastline and buried sections of the road beneath huge landslides. Although the highway reopened the following year, repairs continued for much longer. We've just heard that our whale watching trip has been delayed.",
+          "So please meet beside the information center at 10 past 11, not 10 to 11. If the wind gets any stronger, the boat won't leave the harbour and you'll receive a full refund. Keep your blue voucher until we get back to Christchurch, even if you've already shown it to the driver."
+        ]
+      },
+      "new0": {
+        "seconds": [
+          2.8302,
+          1.6812,
+          1.7514,
+          1.6855
+        ],
+        "segments": [
+          "As we leave Christchurch and follow the coast towards Cura, look out to your right, where the railway runs between the mountains and the sea, just after midnight on 14 November, 2016.",
+          "A powerful earthquake lifted parts of this coastline and buried sections of the road beneath huge landslides. Although the highway reopened the following year, repairs continued for much longer. We've just heard that our whale watching trip has been delayed.",
+          "So please meet beside the information center at 10 past 11, not 10 to 11. If the wind gets any stronger, the boat won't leave the harbour and you'll receive a full refund. Keep your blue voucher until we get back to Christchurch, even if you've already shown it to the driver."
+        ]
+      },
+      "noise": {
+        "seconds": [
+          1.8704,
+          1.2588,
+          1.2991,
+          1.2729
+        ],
+        "segments": [
+          "C'est vrai comment la meuf de pousse à droite.",
+          ""
+        ]
+      }
+    }
+  }
+}

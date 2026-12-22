@@ -24,6 +24,8 @@ final class Pipeline implements AutoCloseable {
     private final Audio audio = new Audio();
     private final ArrayDeque<String> waiting = new ArrayDeque<>();   // streaming text queued for refinement
     private volatile String held = "";
+    private long windowStart; // retained left context, never used as evidence of new speech
+    private String previous = "";
     private long committed;                                          // absolute sample index, worker only
 
     Pipeline(Refiner refiner, VoiceGate gate, Consumer<String> onSentence, Runnable onRefined) {
@@ -56,7 +58,7 @@ final class Pipeline implements AutoCloseable {
         long start = audio.clear();
         synchronized (waiting) { waiting.clear(); }
         held = "";
-        worker.execute(() -> { committed = start; held = ""; });
+        worker.execute(() -> { committed = windowStart = start; previous = held = ""; });
     }
 
     private Future<?> submit(String streamingText, boolean last) {
@@ -69,8 +71,10 @@ final class Pipeline implements AutoCloseable {
             } catch (RuntimeException | Error e) {
                 Log.e("Kiwi", "Second pass", e);
                 // Fall back to the streaming text rather than lose what was said.
+                if (!held.isEmpty()) onSentence.accept(English.finish(held));
                 if (!text.isEmpty()) onSentence.accept(English.finish(text));
-                committed = end;
+                committed = windowStart = end;
+                previous = "";
                 audio.dropBefore(end);
                 held = "";
             } finally {
@@ -81,35 +85,46 @@ final class Pipeline implements AutoCloseable {
     }
 
     private void refine(long end, boolean last) {
-        float[] samples = audio.slice(committed, end);
-        if (samples.length < RATE / 4) {
+        float[] fresh = audio.slice(committed, end);
+        if (fresh.length == 0 || (fresh.length < RATE / 4 && !(last && !held.isEmpty()))) {
             if (last) { committed = end; held = ""; }
             return;
         }
         // The second-pass decoder will produce plausible text even for silence.
         // Apply an independent speech test before biasing the beam with place names.
-        if (!gate.hasSpeech(samples)) {
+        if (!gate.hasSpeech(fresh) && held.isEmpty()) {
             // Preserve the onset of a quiet word crossing a forced boundary.
             committed = last ? end : Math.max(committed, end - RATE / 4);
+            windowStart = committed;
+            previous = "";
             audio.dropBefore(committed);
             held = "";
             return;
         }
-        Refiner.Result result = refiner.decode(samples);
+        float[] samples = windowStart == committed ? fresh : audio.slice(windowStart, end);
+        float boundary = (committed - windowStart) / (float) RATE;
+        Refiner.Result result = Overlap.fresh(refiner.decode(samples), boundary, previous);
         float duration = samples.length / (float) RATE;
         Segmenter.Plan plan = Segmenter.plan(result, duration, last);
-        for (String sentence : plan.commit()) onSentence.accept(sentence);
-        long keep = committed + Math.round(plan.keepFrom() * RATE);
+        for (String sentence : plan.commit()) {
+            previous = sentence;
+            onSentence.accept(sentence);
+        }
+        long keep = windowStart + Math.round(plan.keepFrom() * RATE);
         // The decoder sometimes omits the beginning of the next sentence at a
         // forced cut. If its last token was well before the cut, carry the
         // unaccounted tail into the next pass. The gate rejects silent tails.
         float[] times = result.starts();
-        if (!last && keep >= end && times.length > 0 && duration - times[times.length - 1] > 0.75f) {
-            keep = Math.max(end - RATE * 4 / 5,
-                    committed + Math.round((times[times.length - 1] + .16f) * RATE));
+        if (!last && keep >= end && times.length > 0 && duration - times[times.length - 1] > Segmenter.PAUSE_SECONDS) {
+            keep = Math.max(end - RATE,
+                    windowStart + Math.round((times[times.length - 1] + .16f) * RATE));
         }
-        committed = Math.min(end, keep);
-        audio.dropBefore(committed);
+        committed = Math.max(committed, Math.min(end, keep));
+        // Decode the end of the previous clause again for context, without delaying the
+        // current commit. Never advance the VAD cursor backwards into committed speech.
+        windowStart = last || previous.isEmpty() || committed == end ? committed :
+                Math.max(windowStart, committed - Math.round(Overlap.SECONDS * RATE));
+        audio.dropBefore(windowStart);
         held = plan.held();
     }
 
