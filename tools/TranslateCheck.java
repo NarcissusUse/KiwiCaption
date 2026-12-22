@@ -20,21 +20,22 @@ public class TranslateCheck {
         String line, previous = null;
         while ((line = in.readLine()) != null) {
             if (line.isBlank()) { previous = null; System.out.println(); continue; }
-            String en = DesktopBridge.display(line.trim());
+            String original = DesktopBridge.display(line.trim());
+            String en = DesktopBridge.normalize(original);
             long t = System.nanoTime();
             List<String[]> refs = new ArrayList<>(DesktopBridge.glossary(en));
-            String zh = complete(http, server, DesktopBridge.prompt(en, previous, refs));
+            String zh = DesktopBridge.restore(en, complete(http, server, DesktopBridge.prompt(en, previous, refs)));
             List<String> missing = DesktopBridge.missing(en, zh);
             int retries = 0;
             if (!missing.isEmpty()) {
                 retries = 1;
                 for (String n : missing) refs.add(new String[]{n, n});
-                String second = complete(http, server, DesktopBridge.prompt(en, previous, refs));
+                String second = DesktopBridge.restore(en, complete(http, server, DesktopBridge.prompt(en, previous, refs)));
                 if (DesktopBridge.missing(en, second).size() < missing.size()) zh = second;
             }
-            System.out.printf("%s\n  => %s   [retry=%d missing=%s %.1fs]%n", en, zh, retries,
+            System.out.printf("%s\n  => %s   [retry=%d missing=%s %.1fs]%n", original, zh, retries,
                     DesktopBridge.missing(en, zh), (System.nanoTime() - t) / 1e9);
-            previous = en;
+            previous = original;
         }
     }
 

@@ -146,7 +146,7 @@ final class ModelStore {
         c.setConnectTimeout(15_000);
         c.setReadTimeout(30_000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "KiwiCaption/0.2");
+        c.setRequestProperty("User-Agent", "KiwiCaption/0.3");
         if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
         try {
             int code = c.getResponseCode();

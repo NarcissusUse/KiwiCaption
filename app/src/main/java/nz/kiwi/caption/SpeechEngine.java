@@ -39,7 +39,7 @@ public final class SpeechEngine implements AutoCloseable {
         config.setDecodingMethod("greedy_search");
         config.setEnableEndpoint(true);
         config.getEndpointConfig().getRule2().setMinTrailingSilence(0.68f);
-        config.getEndpointConfig().getRule3().setMinUtteranceLength(10f);  // second pass at least every 10 s of speech
+        config.getEndpointConfig().getRule3().setMinUtteranceLength(8f);  // bound the wait for punctuation in continuous speech
         recognizer = new OnlineRecognizer(null, config);
         try {
             stream = newStream();

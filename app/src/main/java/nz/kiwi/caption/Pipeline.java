@@ -17,6 +17,8 @@ import java.util.function.Consumer;
 final class Pipeline implements AutoCloseable {
     private static final int RATE = 16_000;
     private final Refiner refiner;
+    private final VoiceGate gate;
+    private final Runnable onRefined;
     private final Consumer<String> onSentence;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Audio audio = new Audio();
@@ -24,7 +26,9 @@ final class Pipeline implements AutoCloseable {
     private volatile String held = "";
     private long committed;                                          // absolute sample index, worker only
 
-    Pipeline(Refiner refiner, Consumer<String> onSentence) {
+    Pipeline(Refiner refiner, VoiceGate gate, Consumer<String> onSentence, Runnable onRefined) {
+        this.gate = gate;
+        this.onRefined = onRefined;
         this.refiner = refiner;
         this.onSentence = onSentence;
     }
@@ -71,6 +75,7 @@ final class Pipeline implements AutoCloseable {
                 held = "";
             } finally {
                 synchronized (waiting) { waiting.poll(); }
+                onRefined.run();
             }
         });
     }
@@ -81,11 +86,28 @@ final class Pipeline implements AutoCloseable {
             if (last) { committed = end; held = ""; }
             return;
         }
+        // The second-pass decoder will produce plausible text even for silence.
+        // Apply an independent speech test before biasing the beam with place names.
+        if (!gate.hasSpeech(samples)) {
+            // Preserve the onset of a quiet word crossing a forced boundary.
+            committed = last ? end : Math.max(committed, end - RATE / 4);
+            audio.dropBefore(committed);
+            held = "";
+            return;
+        }
         Refiner.Result result = refiner.decode(samples);
         float duration = samples.length / (float) RATE;
         Segmenter.Plan plan = Segmenter.plan(result, duration, last);
         for (String sentence : plan.commit()) onSentence.accept(sentence);
         long keep = committed + Math.round(plan.keepFrom() * RATE);
+        // The decoder sometimes omits the beginning of the next sentence at a
+        // forced cut. If its last token was well before the cut, carry the
+        // unaccounted tail into the next pass. The gate rejects silent tails.
+        float[] times = result.starts();
+        if (!last && keep >= end && times.length > 0 && duration - times[times.length - 1] > 0.75f) {
+            keep = Math.max(end - RATE * 4 / 5,
+                    committed + Math.round((times[times.length - 1] + .16f) * RATE));
+        }
         committed = Math.min(end, keep);
         audio.dropBefore(committed);
         held = plan.held();
@@ -96,6 +118,7 @@ final class Pipeline implements AutoCloseable {
         worker.shutdown();
         try { worker.awaitTermination(30, java.util.concurrent.TimeUnit.SECONDS); }
         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        gate.close();
     }
 
     /** Growing PCM buffer addressed by absolute sample index. */

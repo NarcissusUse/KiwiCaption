@@ -7,9 +7,9 @@ android {
         applicationId 'nz.kiwi.caption'
         minSdk 28
         targetSdk 36
-        versionCode 2
+        versionCode 3
         testInstrumentationRunner "nz.kiwi.caption.OfflineTest"
-        versionName '0.2.0'
+        versionName '0.3.0'
         ndk { abiFilters 'arm64-v8a' }
         externalNativeBuild {
             cmake {

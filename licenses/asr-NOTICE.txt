@@ -5,9 +5,15 @@ https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8
 Static build includes ONNX Runtime, Microsoft, MIT License.
 For license terms see asr-Apache-2.0.txt and asr-onnxruntime-MIT.txt.
 
-The APK contains no model weights. On first launch the app downloads the
-files below into its own storage, from the pinned revisions listed, and
-checks each against a SHA-256 recorded in the app.
+The APK includes Silero VAD 6.3, copyright (c) 2020-present Silero Team.
+MIT License, see silero-vad-MIT.txt. The official Python wheel supplies
+silero_vad/data/silero_vad_16k_op15.onnx, bundled without modification
+under the name silero_vad.onnx.
+https://pypi.org/project/silero-vad/6.3/
+https://github.com/snakers4/silero-vad/tree/v6.3
+
+On first launch the app downloads the two ASR models below from pinned
+revisions into its own storage and verifies each file by SHA-256.
 
 1. Live draft: NVIDIA FastConformer Hybrid Large Streaming 480ms, English
 Copyright NVIDIA Corporation. The model card specifies NVIDIA NGC Terms of Use.

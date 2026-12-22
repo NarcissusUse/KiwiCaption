@@ -29,16 +29,31 @@ public final class MainActivity extends Activity {
     private Refiner refiner;
     private Pipeline pipeline;
     private LlmTranslator translator;
+    private DraftPreview preview;
     private volatile boolean listening, destroyed, cancelDownload;
     private boolean ready, loading, downloading, front, stopping, permissionStart;
     private int count;
-    private long start;
+    private long start, nextThermalCheck;
+    private boolean warm;
     private String partial="", lastEnglish=null;
     private String heard="";   // capture thread: last streaming draft
     private final Runnable tick=new Runnable() {
         public void run() {
             if(!listening)return;
-            long s=(SystemClock.elapsedRealtime()-start)/1000;
+            long now=SystemClock.elapsedRealtime();
+            long s=(now-start)/1000;
+            if (Build.VERSION.SDK_INT >= 29 && now >= nextThermalCheck) {
+                nextThermalCheck=now+10_000;
+                PowerManager power=getSystemService(PowerManager.class);
+                int heat=power.getCurrentThermalStatus();
+                boolean pause=heat>=PowerManager.THERMAL_STATUS_SEVERE
+                        || (warm && heat>=PowerManager.THERMAL_STATUS_MODERATE);
+                if (pause!=warm) {
+                    warm=pause;
+                    preview.suspend(warm);
+                    ui.status(warm?"温度较高，暂缓中文预览":"正在聆听", true, true);
+                }
+            }
             ui.timer(String.format(Locale.ROOT,"%02d:%02d",s/60,s%60));
             main.postDelayed(this,500);
         }
@@ -66,9 +81,13 @@ public final class MainActivity extends Activity {
             try {
                 if(speech==null)speech=new SpeechEngine(store.file("stream"));
                 if(refiner==null)refiner=new Refiner(store.file("parakeet"),2);
-                if(pipeline==null)pipeline=new Pipeline(refiner,en->post(()->commit(en)));
+                if(pipeline==null)pipeline=new Pipeline(refiner,new VoiceGate(getAssets()),
+                        en->post(()->commit(en)),()->post(()->draft(partial)));
                 if(translator==null)translator=new LlmTranslator(store.file(ModelStore.MT_FILE),4);
-                post(()->{loading=false;ready=true;ui.status("离线就绪",false,true);});
+                post(()->{
+                    preview=new DraftPreview(main,translations,translator,ui::draft);
+                    loading=false;ready=true;ui.status("离线就绪",false,true);
+                });
             } catch(Exception | LinkageError e){
                 Log.e("Kiwi","Model initialization",e);
                 post(()->{loading=false;ui.setup("模型加载失败，点击重试","重新加载","mic","模型加载失败",String.valueOf(e.getMessage()),true);});
@@ -153,10 +172,10 @@ public final class MainActivity extends Activity {
     private void begin(){
         if(listening||stopping||!front)return;
         count=0;partial="";lastEnglish=null;
-        pipeline.reset();history.begin();ui.clear();
-        listening=true;start=SystemClock.elapsedRealtime();tick.run();
+        preview.start();pipeline.reset();history.begin();ui.clear();
+        listening=true;start=SystemClock.elapsedRealtime();nextThermalCheck=0;warm=false;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        ui.status("正在聆听",true,true);
+        ui.status("正在聆听",true,true);tick.run();
         capture.execute(this::record);
     }
     private void record(){
@@ -213,11 +232,13 @@ public final class MainActivity extends Activity {
     /** Capture thread: flush the last words and wait until they are committed. */
     void finishFeed() throws Exception {
         heard="";
+        post(()->preview.stop());
         pipeline.finish(speech.finishSegment()).get(120,TimeUnit.SECONDS);
     }
     private void stopListening(){
         if(!listening)return;
         listening=false; stopping=true;
+        preview.stop();
         main.removeCallbacks(tick);
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ui.status("正在完成最后一句…",false,false);
@@ -226,14 +247,14 @@ public final class MainActivity extends Activity {
         partial=en;
         String held=pipeline.pending();
         String shown=held.isEmpty()?en:en.isEmpty()?held:held+" "+en;
-        ui.draft(Glossary.withMacrons(shown),"");
+        preview.show(Glossary.withMacrons(shown.trim()));
     }
     void commit(String raw){
         String en=Glossary.withMacrons(raw.trim());
         if(en.isEmpty())return;
         int index=count++;
+        preview.clear();
         ui.commit(en,"…");
-        draft(partial);
         history.append(en,"");
         String previous=lastEnglish;
         lastEnglish=en;
@@ -242,6 +263,7 @@ public final class MainActivity extends Activity {
             if(history.english(index).isEmpty())ui.update(index,en,zh);
             else refreshLine(index);
         });
+        draft(partial);
     }
     private void refreshLine(int index){
         ui.update(index,history.english(index),history.chinese(index));
@@ -276,6 +298,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy(){
         destroyed=true; listening=false; cancelDownload=true; main.removeCallbacksAndMessages(null);
+        if(preview!=null)preview.stop();
         if(translator!=null)translator.cancel();
         capture.execute(()->{
             if(speech!=null)speech.close();

@@ -237,7 +237,7 @@ public final class CaptionUi {
         actionText.setText(running ? "停止聆听" : "开始聆听");
         action.setContentDescription(actionText.getText());
         heading.setText(running ? "正在聆听" : "听见身边的英语");
-        hint.setText(running ? "听到英语后，这里会显示双语字幕" : "点击「开始聆听」，实时查看英文和中文译文");
+        hint.setText(running ? "绿色译文为预览，定稿后自动保存" : "点击「开始聆听」，实时查看英文和中文译文");
         if (!running) meter.reset();
     }
 
@@ -365,6 +365,7 @@ public final class CaptionUi {
         void bind(Line line, boolean draft, boolean separated) {
             separator.setVisibility(separated ? VISIBLE : GONE);
             badge.setVisibility(draft ? VISIBLE : GONE);
+            if (draft) badge.setText(line.zh.isEmpty() ? "识别中" : "预览 · 可能修订");
             en.setPadding(0, dp(draft ? 9 : 16), 0, 0);
             en.setText(line.en);
             zh.setText(line.zh);

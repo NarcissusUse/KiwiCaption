@@ -1,7 +1,7 @@
 """Restore the pinned sherpa-onnx Android SDK from the k2-fsa release.
 
 Run from any directory using Python 3. An existing valid file is reused.
-Model weights are not part of the build: the app downloads them on first launch.
+The app downloads its two ASR models on first launch. bootstrap.py restores the bundled VAD.
 """
 from hashlib import sha256
 from pathlib import Path

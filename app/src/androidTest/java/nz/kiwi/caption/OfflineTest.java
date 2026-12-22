@@ -1,80 +1,187 @@
 package nz.kiwi.caption;
-import android.app.*;
-import android.content.*;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.Context;
+import android.content.Intent;
+import android.database.DataSetObserver;
 import android.net.ConnectivityManager;
-import android.os.*;
+import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
-import java.nio.*;
-import java.io.*;
+import android.widget.ListAdapter;
+
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.io.FileInputStream;
 import java.lang.reflect.Field;
-import java.util.concurrent.*;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
- * End-to-end check with the network switched off: models from the app's model folder, a PCM
- * recording fed through the real two-pass pipeline and translator. Arguments:
- *   pcm=/path/on/device.pcm   (16 kHz mono s16le; default: test asset voice.pcm)
- *   realtime=true             feed at speaking speed, to measure caption lag
+ * Offline end-to-end check. Use only on test devices, as this writes the transcript to history.
+ * Arguments: pcm=/path/on/device.pcm (16 kHz mono s16le, default asset voice.pcm),
+ * realtime=true, expectEmpty=true, expectPreview=true, maxLines=N. See benchmarks/v0.3-app.
  */
 public class OfflineTest extends Instrumentation {
     private Bundle args;
-    @Override public void onCreate(Bundle args){super.onCreate(args);this.args=args;start();}
-    private static Object field(Object object,String name) throws Exception{
-        Field f=object.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(object);
+
+    @Override public void onCreate(Bundle args) {
+        super.onCreate(args);
+        this.args = args;
+        start();
     }
-    @Override public void onStart(){
-        Bundle report=new Bundle();
-        try{
-            Context c=getTargetContext();
-            ConnectivityManager cm=c.getSystemService(ConnectivityManager.class);
-            if(cm.getActiveNetwork()!=null)throw new AssertionError("network is on: switch off Wi-Fi and data first");
-            MainActivity activity=(MainActivity)startActivitySync(new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            long loadStart=SystemClock.elapsedRealtime(),deadline=loadStart+180000;
-            while(!((boolean)field(activity,"ready")) && SystemClock.elapsedRealtime()<deadline){
-                waitForIdleSync();SystemClock.sleep(200);
+
+    private static Object field(Object object, String name) {
+        try {
+            Field f = object.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(object);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("Test field unavailable: " + name, e);
+        }
+    }
+
+    private static boolean hasText(String s) {
+        return !s.isEmpty() && !"…".equals(s);
+    }
+
+    // Capture adapter changes on the UI thread, including drafts that disappear before EOF.
+    // This measures the data published to the caption list, not display hardware latency.
+    private static final class Timings extends DataSetObserver {
+        final ListAdapter adapter;
+        long start, english = -1, preview = -1, commit = -1, chinese = -1;
+        String firstDraft = "", firstPreview = "";
+
+        Timings(MainActivity activity) {
+            adapter = (ListAdapter) field(field(activity, "ui"), "adapter");
+        }
+
+        @Override public void onChanged() {
+            int count = adapter.getCount();
+            if (count == 0) return;
+            long ms = SystemClock.elapsedRealtime() - start;
+            // Only finalized rows are tappable. If present, the draft is always last.
+            if (!adapter.isEnabled(count - 1)) {
+                Object partial = adapter.getItem(count - 1);
+                String en = (String) field(partial, "en");
+                String zh = (String) field(partial, "zh");
+                if (english < 0 && hasText(en)) { english = ms; firstDraft = en; }
+                if (preview < 0 && hasText(zh)) { preview = ms; firstPreview = zh; }
             }
-            if(!(boolean)field(activity,"ready"))throw new AssertionError("loading failed or models missing");
-            report.putLong("loadMillis",SystemClock.elapsedRealtime()-loadStart);
-            History h=(History)field(activity,"history");
-            Pipeline p=(Pipeline)field(activity,"pipeline");
-            runOnMainSync(()->{p.reset();h.begin();});
-            boolean realtime="true".equals(args.getString("realtime"));
-            String path=args.getString("pcm");
-            byte[] data=new byte[2560];short[] block=new short[1280];
-            long begin=SystemClock.elapsedRealtime(),samples=0;
-            try(InputStream stream=new BufferedInputStream(path!=null?new FileInputStream(path):getContext().getAssets().open("voice.pcm"))){
+            if (adapter.isEnabled(0)) {
+                if (commit < 0) commit = ms;
+                if (chinese < 0 && hasText((String) field(adapter.getItem(0), "zh"))) chinese = ms;
+            }
+        }
+
+        void save(Bundle report) {
+            report.putLong("firstEnglishMillis", english);
+            report.putLong("firstPreviewMillis", preview);
+            report.putLong("firstCommitMillis", commit);
+            report.putLong("firstChineseMillis", chinese);
+            report.putString("firstDraft", firstDraft);
+            report.putString("firstPreview", firstPreview);
+        }
+    }
+
+    private boolean enabled(String key) {
+        return Boolean.parseBoolean(args.getString(key));
+    }
+
+    @Override public void onStart() {
+        Bundle report = new Bundle();
+        try {
+            Context c = getTargetContext();
+            ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
+            if (cm.getActiveNetwork() != null) throw new AssertionError("Turn off Wi-Fi and data first");
+            long loadStart = SystemClock.elapsedRealtime();
+            MainActivity activity = (MainActivity) startActivitySync(
+                    new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            while (!(boolean) field(activity, "ready")) {
+                if (SystemClock.elapsedRealtime() - loadStart > 180000)
+                    throw new AssertionError("Loading failed or models missing");
+                SystemClock.sleep(100);
+                waitForIdleSync();
+            }
+            report.putLong("loadMillis", SystemClock.elapsedRealtime() - loadStart);
+            History history = (History) field(activity, "history");
+            Pipeline pipeline = (Pipeline) field(activity, "pipeline");
+            Timings timings = new Timings(activity);
+            boolean realtime = enabled("realtime");
+            String path = args.getString("pcm");
+            byte[] data = new byte[2560];
+            short[] block = new short[1280];
+            long samples = 0;
+            try (InputStream stream = new BufferedInputStream(path != null
+                    ? new FileInputStream(path) : getContext().getAssets().open("voice.pcm"))) {
+                runOnMainSync(() -> {
+                    pipeline.reset();
+                    history.begin();
+                    timings.adapter.registerDataSetObserver(timings);
+                    timings.start = SystemClock.elapsedRealtime();
+                });
                 int n;
-                while((n=stream.read(data))>0){
-                    int k=n/2;
-                    ByteBuffer.wrap(data,0,k*2).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(block,0,k);
-                    activity.feed(block,k);
-                    samples+=k;
-                    if(realtime){long due=begin+samples*1000/16000-SystemClock.elapsedRealtime();if(due>0)SystemClock.sleep(due);}
+                while ((n = stream.read(data)) > 0) {
+                    if (n % 2 != 0) throw new AssertionError("Incomplete PCM sample");
+                    int k = n / 2;
+                    ByteBuffer.wrap(data, 0, n).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(block, 0, k);
+                    samples += k;
+                    // A microphone cannot deliver a block before its last sample has arrived.
+                    if (realtime) {
+                        long due = timings.start + samples / 16 - SystemClock.elapsedRealtime();
+                        if (due > 0) SystemClock.sleep(due);
+                    }
+                    activity.feed(block, k);
                 }
             }
-            long audioEnd=SystemClock.elapsedRealtime();
+            if (samples == 0) throw new AssertionError("Empty audio file");
+            long audioEnd = SystemClock.elapsedRealtime();
             activity.finishFeed();
-            waitForIdleSync();   // commits posted by the pipeline queue their translations
-            // Barrier behind every translation; then let posted UI updates run.
-            ExecutorService t=(ExecutorService)field(activity,"translations");
-            t.submit(()->{}).get(300,TimeUnit.SECONDS);
+            waitForIdleSync(); // Ensure all commits have enqueued their translations.
+            ExecutorService translations = (ExecutorService) field(activity, "translations");
+            translations.submit(() -> {}).get(300, TimeUnit.SECONDS);
             waitForIdleSync();
-            report.putLong("audioMillis",samples*1000/16000);
-            report.putLong("feedMillis",audioEnd-begin);
-            report.putLong("tailMillis",SystemClock.elapsedRealtime()-audioEnd);
-            StringBuilder result=new StringBuilder();
-            int[] lines={0};
-            runOnMainSync(()->{
-                for(int i=0;!h.english(i).isEmpty();i++){result.append(h.english(i)).append(" | ").append(h.chinese(i)).append("\n");lines[0]++;}
-                h.end();
+            report.putLong("audioMillis", samples / 16);
+            report.putLong("feedMillis", audioEnd - timings.start);
+            report.putLong("tailMillis", SystemClock.elapsedRealtime() - audioEnd);
+            StringBuilder result = new StringBuilder();
+            runOnMainSync(() -> {
+                timings.adapter.unregisterDataSetObserver(timings);
+                timings.save(report);
+                int i = 0;
+                boolean incomplete = false;
+                for (; !history.english(i).isEmpty(); i++) {
+                    String zh = history.chinese(i);
+                    result.append(history.english(i)).append(" | ").append(zh).append("\n");
+                    if (!hasText(zh) || zh.contains("点按重试")) incomplete = true;
+                }
+                report.putInt("lines", i);
+                report.putBoolean("incomplete", incomplete);
+                history.end();
             });
-            report.putString("transcript",result.toString());
-            Log.i("KiwiTest","Transcript\n"+result);
-            if(lines[0]==0)throw new AssertionError("empty transcript");
-            if(!result.toString().matches("(?s).*?[一-龥].*") || result.toString().contains("重试"))
-                throw new AssertionError("no translation");
-            finish(Activity.RESULT_OK,report);
-        }catch(Throwable e){
-            Log.e("KiwiTest","Failure",e);report.putString("failure",e.toString());finish(Activity.RESULT_CANCELED,report);
+            report.putString("transcript", result.toString());
+            Log.i("KiwiTest", "Transcript\n" + result);
+            int lines = report.getInt("lines");
+            if (enabled("expectEmpty")) {
+                if (lines != 0 || timings.commit >= 0 || timings.english >= 0 || timings.preview >= 0)
+                    throw new AssertionError("Unexpected captions on a noise-only input");
+            } else {
+                if (lines == 0) throw new AssertionError("Empty transcript");
+                if (report.getBoolean("incomplete") || !result.toString().matches("(?s).*?[一-龥].*"))
+                    throw new AssertionError("Missing translation");
+                if (enabled("expectPreview") && timings.preview < 0)
+                    throw new AssertionError("No Chinese preview");
+                if (lines > Integer.parseInt(args.getString("maxLines", "2147483647")))
+                    throw new AssertionError("Too many caption rows");
+            }
+            finish(Activity.RESULT_OK, report);
+        } catch (Throwable e) {
+            Log.e("KiwiTest", "Failure", e);
+            report.putString("failure", e.toString());
+            finish(Activity.RESULT_CANCELED, report);
         }
     }
 }

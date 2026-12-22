@@ -1,0 +1,22 @@
+INSTRUMENTATION_RESULT: audioMillis=59904
+INSTRUMENTATION_RESULT: feedMillis=60009
+INSTRUMENTATION_RESULT: firstChineseMillis=11304
+INSTRUMENTATION_RESULT: firstCommitMillis=10156
+INSTRUMENTATION_RESULT: firstDraft=Coach
+INSTRUMENTATION_RESULT: firstEnglishMillis=1239
+INSTRUMENTATION_RESULT: firstPreview=大巴
+INSTRUMENTATION_RESULT: firstPreviewMillis=3037
+INSTRUMENTATION_RESULT: incomplete=false
+INSTRUMENTATION_RESULT: lines=8
+INSTRUMENTATION_RESULT: loadMillis=11450
+INSTRUMENTATION_RESULT: tailMillis=9093
+INSTRUMENTATION_RESULT: transcript=As our coach leaves Auckland and heads north towards the Bay of Islands, | 当我们的大巴离开奥克兰，向北驶向岛屿湾时，
+Imagine how different this journey would have been in 1840, when most visitors arrived by sea and there were very few roads. | 想象一下，如果是在1840年，这段旅程会有多么不同——当时大多数游客都是乘船抵达，且道路极少。
+On 6 February, at Waitangi, more than 40 Māori chiefs signed an agreement with representatives of the British Crown. | 2月6日，在怀唐伊，超过40位毛利酋长与英国王室代表签署了一项协议。
+Although the English version said that the chiefs gave up sovereignty, the Māori text used a word usually translated as government, while also promising the chiefs continued authority over their lands and other treasures. | 尽管英文版本称这些首领放弃了主权，但毛利文本使用了通常翻译为“政府”的词，同时还承诺这些首领继续对其土地及其他珍宝拥有管辖权。
+That difference mattered because, as more settlers arrived, | 这种差异很重要，因为随着更多定居者到来，
+Disputes over land and political control led to wars that changed the lives of families for generations. | 关于土地和政治控制的争端引发了战争，这些战争改变了数代人的生活。
+It was not until 1975 that Parliament established the Waitangi Tribunal to investigate claims that the Crown had broken its promises under the treaty. | 直到1975年，议会才设立了怀唐伊法庭，以调查英国王室违反该条约承诺的主张。
+Ten years later, its powers were extended so that it could consider historical claims dating back to 1840. | 十年后，其职权得到扩大，使其能够审理可追溯至1840年的历史诉求。
+
+INSTRUMENTATION_CODE: -1

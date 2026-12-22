@@ -30,6 +30,16 @@ final class LlmTranslator implements AutoCloseable {
         if (handle == 0) throw new IllegalStateException("翻译模型加载失败");
     }
 
+    /** Cancellable draft on the same worker as final translations. No context, retry or history. */
+    String preview(String english, Consumer<String> partial, BooleanSupplier cancel) {
+        String en = english.trim();
+        if (en.isEmpty() || cancel.getAsBoolean()) return "";
+        String phrase = LocalPhrases.find(en);
+        if (phrase != null) return phrase;
+        en = Money.normalize(en);
+        return generate(TranslationPrompt.preview(en), en, 48, partial, cancel);
+    }
+
     /**
      * @param previous previous English sentence for context, or null
      * @param partial  receives the Chinese generated so far (on the calling thread)
@@ -39,28 +49,33 @@ final class LlmTranslator implements AutoCloseable {
         if (en.isEmpty() || cancel.getAsBoolean()) return "";
         String phrase = LocalPhrases.find(en);
         if (phrase != null) return phrase;
+        en = Money.normalize(en);
         List<String[]> refs = new ArrayList<>(Glossary.find(en));
-        String zh = generate(TranslationPrompt.build(en, previous, refs), en, partial, cancel);
+        int max = Math.min(512, 48 + en.length() * 2);
+        String zh = generate(TranslationPrompt.build(en, previous, refs), en, max, partial, cancel);
         List<String> missing = TranslationPrompt.missingNumbers(en, zh);
         if (!missing.isEmpty() && !cancel.getAsBoolean()) {
             for (String n : missing) refs.add(new String[]{n, n});
-            String second = generate(TranslationPrompt.build(en, previous, refs), en, partial, cancel);
+            String second = generate(TranslationPrompt.build(en, previous, refs), en, max, partial, cancel);
+            if (cancel.getAsBoolean()) return "";
             if (TranslationPrompt.missingNumbers(en, second).size() < missing.size()) zh = second;
             else partial.accept(zh);
         }
         return zh;
     }
 
-    private String generate(String content, String en, Consumer<String> partial, BooleanSupplier cancel) {
+    private String generate(String content, String en, int max, Consumer<String> partial, BooleanSupplier cancel) {
+        // Buffer prices so a hallucinated currency never flashes on screen before correction.
+        boolean price = Money.containsPrice(en);
         byte[] prompt = TranslationPrompt.wrap(content).getBytes(StandardCharsets.UTF_8);
-        int max = Math.min(512, 48 + en.length() * 2);
         byte[] out = nativeGenerate(handle, prompt, max, utf8 -> {
             if (cancel.getAsBoolean()) return false;
-            partial.accept(TranslationPrompt.clean(new String(utf8, StandardCharsets.UTF_8)));
+            if (!price) partial.accept(TranslationPrompt.clean(new String(utf8, StandardCharsets.UTF_8)));
             return true;
         });
+        if (cancel.getAsBoolean()) return "";
         if (out == null) throw new IllegalStateException("翻译失败");
-        return TranslationPrompt.clean(new String(out, StandardCharsets.UTF_8));
+        return Money.restore(en, TranslationPrompt.clean(new String(out, StandardCharsets.UTF_8)));
     }
 
     void cancel() { if (handle != 0) nativeCancel(handle); }
